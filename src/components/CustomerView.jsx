@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import Icon from './Icon.jsx';
 import OrderCard from './OrderCard.jsx';
+import CustomerFooter from './CustomerFooter.jsx';
+import CustomerNavigation from './CustomerNavigation.jsx';
 import formatCurrency from '../utils/formatCurrency.js';
 import { getStockRemaining, isItemAvailable } from '../utils/inventory.js';
 
@@ -28,7 +30,7 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
         <div className="notice-strip"><span className="notice-icon">✦</span><span>Everything is made fresh to order.</span><span className="notice-right">Have an allergy? Just ask our team.</span></div>
       )}
 
-      <div className="menu-toolbar">
+      <div className="menu-toolbar" id="menu">
         <div className="category-tabs">{categories.map((item) => <button key={item} className={`category-tab ${category === item ? 'active' : ''}`} onClick={() => setCategory(item)}>{item}</button>)}</div>
         <label className="search-box"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a dish" aria-label="Find a dish"/></label>
       </div>
@@ -77,14 +79,18 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
         </div>
       )}
 
-      {orders.length > 0 && (
-        <section className="order-history">
-          <div className="section-heading compact"><div><span className="section-kicker">AT YOUR TABLE</span><h2>Your orders</h2></div><span className="menu-count">{orders.length} rounds</span></div>
+      <section className="order-history" id="orders" aria-labelledby="customer-orders-title">
+        {orders.length > 0 ? (
+          <>
+          <div className="section-heading compact"><div><span className="section-kicker">AT YOUR TABLE</span><h2 id="customer-orders-title">Your orders</h2></div><span className="menu-count">{orders.length} rounds</span></div>
           {orders.map((order) => <OrderCard key={order.id} order={order} restaurant={restaurant} customer/>)}
           <div className="bill-row"><span>Current shared bill</span><strong>{formatCurrency(billTotal, restaurant)}</strong><button onClick={onCheckout} disabled={sessionClosed || !allOrdersServed || billTotal <= 0}>{sessionClosed ? 'Paid' : allOrdersServed ? <>Pay bill <Icon name="arrow" size={15}/></> : 'Pay after serving'}</button></div>
           {!sessionClosed && !allOrdersServed && <p className="bill-hint">Your bill is ready to pay once every round has been served.</p>}
-        </section>
-      )}
+          </>
+        ) : <><h2 id="customer-orders-title">Your orders</h2><p>You haven't placed any orders yet.</p></>}
+      </section>
+      <CustomerFooter restaurant={restaurant} />
+      <CustomerNavigation className="customer-mobile-nav" />
     </section>
   );
 }
