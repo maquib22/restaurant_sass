@@ -6,7 +6,7 @@ export default function CheckoutModal({ orders, billTotal, onClose, onPay, resta
   return (
     <div className={modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section className={modalPanel} role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-        <div className={modalHeader}><div><span className="section-kicker">TABLE {restaurant.table.id} · TEST MODE</span><h2 className={modalTitle} id="checkout-title">Review your bill</h2></div><button type="button" className={modalClose} onClick={onClose} aria-label="Close checkout">×</button></div>
+        <div className={modalHeader}><div><span className="text-[10px] font-bold tracking-[1.35px] text-[#8b8c84]">TABLE {restaurant.table.id} · TEST MODE</span><h2 className={modalTitle} id="checkout-title">Review your bill</h2></div><button type="button" className={modalClose} onClick={onClose} aria-label="Close checkout">×</button></div>
         <div className="max-h-[245px] overflow-auto border-y border-[#eeece6]">{orders.map((order) => (
           <div className="border-b border-[#f1f0eb] py-3 last:border-b-0" key={order.id}>
             <div className="mb-[7px] flex items-center justify-between"><strong className="text-[12px] text-[#485c49]">Round {order.round}</strong><span className="text-[11px] text-[#8b8d84]">{order.status}</span></div>
