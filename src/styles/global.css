@@ -62,13 +62,6 @@ select:focus-visible {
     outline-offset: 2px
 }
 
-.app-shell {
-    color: var(--ink);
-    background: var(--cream);
-    font-family: var(--font-restaurant-body);
-    min-height: 100vh
-}
-
 .section-kicker {
     font-size: 12px;
     font-weight: 700;
@@ -83,22 +76,6 @@ select:focus-visible {
     background: #66a276;
     display: inline-block;
     box-shadow: 0 0 0 3px #66a27620
-}
-
-.main-area {
-    margin-left: 248px;
-    min-height: 100vh
-}
-
-.icon-button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: #676b64;
-    background: transparent
 }
 
 .content {
@@ -226,117 +203,6 @@ select:focus-visible {
     font-size: 23px
 }
 
-.order-card {
-    background: #fff;
-    border: 1px solid #ebe9e3;
-    border-radius: 8px;
-    padding: 14px 16px;
-    min-width: 0
-}
-
-.order-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 11px;
-    border-bottom: 1px solid #f0efeb
-}
-
-.order-id {
-    font-size: 11px;
-    font-weight: 700;
-    color: #3c5944
-}
-
-.order-round {
-    margin-left: 9px;
-    color: #989991;
-    font-size: 8px;
-    letter-spacing: .7px
-}
-
-.order-status {
-    font-size: 12px;
-    padding: 5px 8px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    gap: 5px
-}
-
-.order-status i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: currentColor
-}
-
-.order-status.new {
-    background: #f8eee5;
-    color: #bd7c43
-}
-
-.order-status.preparing {
-    background: #f8f0da;
-    color: #b18a36
-}
-
-.order-status.ready {
-    background: #eaf1e6;
-    color: #568058
-}
-
-.order-status.served {
-    background: #eeefeb;
-    color: #74776e
-}
-
-.order-items {
-    padding: 10px 0
-}
-
-.order-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 6px 0;
-    font-size: 12px;
-    color: #6e7068
-}
-
-.order-line b {
-    color: #33362f
-}
-
-.order-line strong {
-    color: #44463f;
-    font-size: 12px;
-    white-space: nowrap
-}
-
-.order-card-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid #f0efeb;
-    padding-top: 10px;
-    font-size: 12px;
-    color: #92938b;
-    min-height: 29px
-}
-
-.order-card-foot>span:first-child {
-    display: flex;
-    align-items: center;
-    gap: 5px
-}
-
-.order-total {
-    font-size: 11px;
-    font-weight: 600;
-    color: #373a33
-}
-
 .ops-view {
     padding-top: 50px
 }
@@ -345,119 +211,7 @@ select:focus-visible {
     margin-bottom: 30px
 }
 
-.order-action {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: #365d49;
-    color: white;
-    border: 0;
-    border-radius: 5px;
-    padding: 7px 9px;
-    font-size: 12px
-}
-
-.order-action:disabled {
-    background: #f0f0ec;
-    color: #a4a49d;
-    cursor: not-allowed
-}
-
-.order-complete {
-    opacity: .72
-}
-
-.served-label {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: #628269
-}
-
-.empty-state {
-    border: 1px dashed #deddd6;
-    border-radius: 9px;
-    padding: 50px 20px;
-    text-align: center;
-    color: #77786f
-}
-
-.empty-icon {
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    margin: 0 auto 12px;
-    background: #e9eee5;
-    color: #49664e
-}
-
-.empty-state h2 {
-    font-family: var(--font-restaurant-display);
-    font-size: 21px;
-    font-weight: 400;
-    margin: 0 0 5px;
-    color: #41433d
-}
-
-.empty-state p {
-    font-size: 11px;
-    margin: 0;
-    color: #909189
-}
-
-.more-button {
-    background: transparent;
-    border: 0;
-    color: #8e8f87;
-    letter-spacing: 2px
-}
-
-.toast {
-    position: fixed;
-    z-index: 10;
-    right: 24px;
-    bottom: 24px;
-    background: #293f30;
-    color: white;
-    box-shadow: 0 8px 30px #1c2c2040;
-    border-radius: 7px;
-    padding: 12px 15px;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    animation: toast-in .22s ease-out
-}
-
-.toast-check {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: #456a4e;
-    color: #d2e1ce
-}
-
-@keyframes toast-in {
-    from {
-        opacity: 0;
-        transform: translateY(8px)
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0)
-    }
-}
-
 @media(max-width:1100px) {
-
-    .main-area {
-        margin-left: 218px
-    }
 
     .content {
         padding-left: 35px;
@@ -466,15 +220,6 @@ select:focus-visible {
 }
 
 @media(max-width:760px) {
-
-    .main-area {
-        margin-left: 0;
-        padding-bottom: 57px
-    }
-
-    .icon-button {
-        display: none
-    }
 
     .content {
         padding: 28px 17px 80px
@@ -539,13 +284,6 @@ select:focus-visible {
     .ops-heading h1 {
         font-size: 34px
     }
-
-    .toast {
-        left: 15px;
-        right: 15px;
-        bottom: 72px;
-        justify-content: center
-    }
 }
 
 @media(max-width:390px) {
@@ -557,7 +295,6 @@ select:focus-visible {
 
 /* Readability pass: increase the small labels and controls throughout the app. */
 :root{font-size:16px}
-.main-area{margin-left:260px}
 .content{max-width:1320px;padding-left:58px;padding-right:58px}
 .welcome-row h1{font-size:48px}
 .eyebrow{font-size:10px;letter-spacing:1.3px}
@@ -567,26 +304,12 @@ select:focus-visible {
 .section-heading h2{font-size:29px}
 .menu-count{font-size:12px}
 .section-heading.compact h2{font-size:26px}
-.order-card{padding:16px 18px}
-.order-id{font-size:13px}
-.order-round{font-size:10px}
-.order-status{font-size:11px;padding:6px 10px}
-.order-line{font-size:12px;margin:8px 0}
-.order-line strong{font-size:12px}
-.order-card-foot{font-size:11px;padding-top:12px}
-.order-total{font-size:13px}
-.order-action{font-size:11px;padding:9px 11px}
 .ops-view{padding-top:56px}
-.empty-state h2{font-size:24px}
-.empty-state p{font-size:13px}
-.toast{font-size:13px;padding:14px 17px}
 
 @media(max-width:1100px){
-  .main-area{margin-left:230px}
   .content{padding-left:36px;padding-right:36px}
 }
 @media(max-width:760px){
-  .main-area{margin-left:0;padding-bottom:62px}
   .content{padding:30px 18px 88px}
   .welcome-row h1{font-size:38px}
   .subheading{font-size:13px}
@@ -595,27 +318,12 @@ select:focus-visible {
   .section-heading h2{font-size:26px}
   .ops-view{padding-top:35px}
   .ops-heading h1{font-size:37px}
-  .order-id{font-size:12px}
-  .order-line,.order-line strong{font-size:11px}
-  .order-card-foot{font-size:10px}
 }
 @media(max-width:390px){
   .content{padding-left:14px;padding-right:14px}
   .welcome-row h1{font-size:33px}
 }
-
-.customer-navigation{display:flex;align-items:center;gap:20px}
-.customer-navigation a{color:#365d49;font-size:12px;text-decoration:none}
-.customer-navigation a:hover{text-decoration:underline}
-.customer-navigation a:focus-visible{outline:3px solid #b3cdbb;outline-offset:4px}
-.customer-header-nav{margin-left:32px}
-.customer-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:32px;padding:22px 0;color:#686a63;font-size:12px}
-.customer-mobile-nav{display:none}
 #menu,#orders{scroll-margin-top:20px}
 @media(max-width:760px){
-  .customer-header-nav{display:none}
   .customer-view{padding-bottom:100px}
-  .customer-mobile-nav{display:flex;position:fixed;z-index:4;bottom:0;left:0;right:0;justify-content:space-around;gap:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fbfaf7;border-top:1px solid var(--line)}
-  .customer-mobile-nav a{display:flex;justify-content:center;align-items:center;min-height:44px;flex:1;font-size:14px}
-  .customer-footer{align-items:flex-start;flex-direction:column}
 }
