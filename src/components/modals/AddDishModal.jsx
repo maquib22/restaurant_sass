@@ -20,7 +20,7 @@ export default function AddDishModal({ onClose, onSave, restaurant }) {
   return (
     <div className={modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <form className={modalPanel} onSubmit={handleSubmit}>
-        <div className={modalHeader}><div><span className="section-kicker">MENU EDITOR</span><h2 className={modalTitle}>Add a dish</h2></div><button type="button" className={modalClose} onClick={onClose} aria-label="Close">×</button></div>
+        <div className={modalHeader}><div><span className="text-[10px] font-bold tracking-[1.35px] text-[#8b8c84]">MENU EDITOR</span><h2 className={modalTitle}>Add a dish</h2></div><button type="button" className={modalClose} onClick={onClose} aria-label="Close">×</button></div>
         <label className={labelStyle}>Dish name<input className={inputStyle} autoFocus value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} placeholder="e.g. Roasted pumpkin salad" required/></label>
         <div className="grid grid-cols-2 gap-2 min-[761px]:gap-3">
           <label className={labelStyle}>Price ({restaurant.currency})<input className={inputStyle} type="number" min="1" value={draft.price} onChange={(event) => setDraft({ ...draft, price: event.target.value })} placeholder="450" required/></label>
