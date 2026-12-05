@@ -11,6 +11,7 @@ import Sidebar from './components/Sidebar.jsx';
 import StaffView from './components/StaffView.jsx';
 import Topbar from './components/Topbar.jsx';
 import { getStockRemaining, isItemAvailable } from './utils/inventory.js';
+import { restaurantThemeStyles } from './utils/restaurantTheme.js';
 
 const initialOrders = [
   { id: 'R-104', round: 1, time: '12:18 PM', status: 'Preparing', items: [{ name: 'Wild mushroom risotto', quantity: 1, price: 580 }, { name: 'Blood orange spritz', quantity: 2, price: 320 }] },
@@ -85,10 +86,10 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className="min-h-screen bg-surface font-body text-ink" style={restaurantThemeStyles(restaurantConfig.theme)}>
       <Sidebar role={role} onRoleChange={setRole} activeOrderCount={activeOrders.length} billTotal={billTotal} restaurant={restaurantConfig}/>
 
-      <main className="main-area">
+      <main className="min-h-screen pb-[57px] min-[761px]:ml-[218px] min-[761px]:pb-0 min-[1101px]:ml-[248px]">
         <Topbar role={role} restaurant={restaurantConfig}/>
         {role === 'customer' && (
           <CustomerView
@@ -113,7 +114,7 @@ function App() {
         {role === 'admin' && <AdminView menu={menu} onToggleAvailability={toggleAvailability} onStockChange={updateStock} onAddDish={() => setActiveModal('add-dish')} restaurant={restaurantConfig}/>}
       </main>
 
-      {notice && <div className="toast"><span className="toast-check"><Icon name="check" size={14}/></span>{notice}</div>}
+      {notice && <div role="status" className="fixed right-6 bottom-6 z-10 flex items-center gap-[9px] rounded-[7px] bg-[#293f30] px-[15px] py-3 text-[11px] text-white shadow-[0_8px_30px_#1c2c2040]"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#456a4e] text-[#d2e1ce]"><Icon name="check" size={14}/></span>{notice}</div>}
       {activeModal === 'add-dish' && <AddDishModal onClose={() => setActiveModal(null)} onSave={addMenuItem} restaurant={restaurantConfig}/>}
       {activeModal === 'checkout' && allOrdersServed && <CheckoutModal orders={orders} billTotal={billTotal} onClose={() => setActiveModal(null)} onPay={completeTestPayment} restaurant={restaurantConfig}/>}
     </div>

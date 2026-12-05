@@ -9,6 +9,34 @@ npm install
 npm run dev
 ```
 
+## Styling and restaurant themes
+
+Tailwind CSS v4 is compiled by the Vite plugin. Use mobile-first utilities:
+write the small-screen layout first, then add `sm:`, `md:`, and larger
+breakpoint variants as needed. Prefer reusable components for repeated UI and
+the semantic `brand`, `brand-dark`, `surface`, `ink`, `muted`, `border`, and
+`accent` colors (for example, `bg-brand` and `text-ink`) over literal colors.
+`font-body` and `font-display` use the restaurant font tokens.
+
+Optional `theme` values in `src/config/restaurant.js` override the defaults for
+the app shell. For example:
+
+```js
+theme: { brand: '#365d49', surface: '#f7f6f2', bodyFont: 'Poppins, sans-serif' },
+```
+
+Supported keys are `brand`, `brandDark`, `surface`, `ink`, `muted`, `border`,
+`accent`, `bodyFont`, and `displayFont`. Omitted values use the defaults in
+`src/styles.css`. Fonts must be loaded separately and color combinations must
+be checked for accessible contrast. Configuration is currently a local demo;
+there is no tenant resolver or remote theme service.
+
+The existing stylesheet is retained during migration. Tailwind's preflight reset
+is intentionally disabled so it does not change existing screens. Existing
+literal colors and styles will not respond to theme overrides until migrated to
+the semantic tokens. Run `node --test` for the theme utility tests and
+`npm run build` for the production build. No lint script is configured yet.
+
 ## Included in this first pass
 
 - Customer menu with category filters, search, availability, cart and repeat order rounds
