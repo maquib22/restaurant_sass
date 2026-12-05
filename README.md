@@ -27,7 +27,7 @@ theme: { brand: '#365d49', surface: '#f7f6f2', bodyFont: 'Poppins, sans-serif' }
 
 Supported keys are `brand`, `brandDark`, `surface`, `ink`, `muted`, `border`,
 `accent`, `bodyFont`, and `displayFont`. Omitted values use the defaults in
-`src/styles.css`. Fonts must be loaded separately and color combinations must
+`src/styles/global.css`. Fonts must be loaded separately and color combinations must
 be checked for accessible contrast. Configuration is currently a local demo;
 there is no tenant resolver or remote theme service.
 
@@ -56,7 +56,7 @@ the semantic tokens. Run `node --test` for the theme utility tests and
 - `OrderCard` and `EmptyState` are shared across order screens
 - `Sidebar` and `Topbar` provide the shared app shell
 - `Icon` centralizes the small inline icons
-- `AddDishModal` and `CheckoutModal` keep form and checkout UI separate from the app shell
+- `components/modals/AddDishModal` and `CheckoutModal` keep form and checkout UI separate from the app shell
 - `src/config/restaurant.js` holds the current demo tenant's name, currency, service, and table settings
 - `src/data/menu.js` holds the demo menu data
 
