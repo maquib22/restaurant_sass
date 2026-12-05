@@ -69,125 +69,11 @@ select:focus-visible {
     min-height: 100vh
 }
 
-.sidebar {
-    width: 248px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    background: #f0efe9;
-    border-right: 1px solid #e7e5df;
-    padding: 30px 17px 18px;
-    display: flex;
-    flex-direction: column;
-    z-index: 3
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 10px;
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 23px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -1.4px
-}
-
-.brand-mark {
-    width: 35px;
-    height: 35px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    background: #dfe8dc;
-    color: var(--green)
-}
-
-.brand-dot {
-    color: #cf8058
-}
-
-.brand small {
-    display: block;
-    font-size: 8px;
-    letter-spacing: 1.65px;
-    color: #86877f;
-    font-weight: 600;
-    margin-top: 6px
-}
-
-.side-label,
 .section-kicker {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.35px;
     color: #8b8c84
-}
-
-.side-label {
-    margin: 48px 10px 11px
-}
-
-.role-nav {
-    display: grid;
-    gap: 4px
-}
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: 0;
-    background: transparent;
-    color: #696b65;
-    text-align: left;
-    padding: 11px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500
-}
-
-.nav-item:hover {
-    background: #e9e8e1;
-    color: var(--ink)
-}
-
-.nav-item.selected {
-    background: #e0e8dd;
-    color: #315c43;
-    font-weight: 600
-}
-
-.nav-count {
-    margin-left: auto;
-    background: #f8f7f3;
-    color: #41644e;
-    border-radius: 10px;
-    padding: 2px 7px;
-    font-size: 12px
-}
-
-.sidebar-spacer {
-    flex: 1
-}
-
-.table-card {
-    background: #e6e9df;
-    border: 1px solid #dce1d7;
-    border-radius: 10px;
-    margin: 12px 4px 16px;
-    padding: 14px
-}
-
-.table-card-top {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.05px;
-    color: #687664;
-    display: flex;
-    align-items: center;
-    gap: 7px
 }
 
 .live-dot {
@@ -199,126 +85,9 @@ select:focus-visible {
     box-shadow: 0 0 0 3px #66a27620
 }
 
-.table-card>strong {
-    display: block;
-    font-family: var(--font-restaurant-display);
-    font-size: 21px;
-    font-weight: 400;
-    margin: 10px 0 2px
-}
-
-.table-card>span {
-    font-size: 11px;
-    color: #777c71
-}
-
-.table-divider {
-    height: 1px;
-    background: #d3d9cd;
-    margin: 13px 0 10px
-}
-
-.table-card-bottom {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: #74776e
-}
-
-.table-card-bottom b {
-    color: #374c3b;
-    font-size: 12px
-}
-
-.profile {
-    padding: 13px 8px 0;
-    border-top: 1px solid #e0dfd8;
-    display: flex;
-    align-items: center;
-    gap: 10px
-}
-
-.avatar {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #d6dfd3;
-    color: #365843;
-    font-size: 12px;
-    font-weight: 700
-}
-
-.profile strong,
-.profile small {
-    display: block
-}
-
-.profile strong {
-    font-size: 11px
-}
-
-.profile small {
-    font-size: 12px;
-    color: #878980;
-    margin-top: 3px
-}
-
-.profile-more {
-    margin-left: auto;
-    letter-spacing: 2px;
-    color: #777
-}
-
 .main-area {
     margin-left: 248px;
     min-height: 100vh
-}
-
-.topbar {
-    height: 64px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    padding: 0 42px;
-    background: #fbfaf7
-}
-
-.crumb {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 11px;
-    color: #94958d
-}
-
-.crumb strong {
-    color: #464841;
-    font-weight: 600
-}
-
-.crumb-slash {
-    color: #c6c5bf
-}
-
-.topbar-actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 15px
-}
-
-.service-pill {
-    font-size: 12px;
-    color: #627362;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: #edf2eb;
-    border: 1px solid #e4eae1;
-    padding: 7px 10px;
-    border-radius: 20px
 }
 
 .icon-button {
@@ -330,16 +99,6 @@ select:focus-visible {
     place-items: center;
     color: #676b64;
     background: transparent
-}
-
-.avatar.mini {
-    width: 27px;
-    height: 27px;
-    font-size: 8px
-}
-
-.mobile-brand {
-    display: none
 }
 
 .content {
@@ -1326,9 +1085,6 @@ select:focus-visible {
 }
 
 @media(max-width:1100px) {
-    .sidebar {
-        width: 218px
-    }
 
     .main-area {
         margin-left: 218px
@@ -1342,97 +1098,13 @@ select:focus-visible {
     .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
-
-    .topbar {
-        padding: 0 32px
-    }
 }
 
 @media(max-width:760px) {
-    .sidebar {
-        width: auto;
-        height: 57px;
-        inset: auto 0 0 0;
-        padding: 5px 7px;
-        background: #f9f8f4;
-        border-right: 0;
-        border-top: 1px solid var(--line);
-        display: block
-    }
-
-    .brand,
-    .side-label,
-    .sidebar-spacer,
-    .table-card,
-    .profile {
-        display: none
-    }
-
-    .role-nav {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        height: 100%;
-        gap: 2px
-    }
-
-    .nav-item {
-        padding: 5px 2px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 3px;
-        font-size: 8px;
-        border-radius: 6px
-    }
-
-    .nav-item svg {
-        width: 17px;
-        height: 17px
-    }
-
-    .nav-count {
-        position: absolute;
-        transform: translate(15px, -9px);
-        font-size: 8px;
-        padding: 1px 4px
-    }
 
     .main-area {
         margin-left: 0;
         padding-bottom: 57px
-    }
-
-    .topbar {
-        height: 54px;
-        padding: 0 17px
-    }
-
-    .mobile-brand {
-        display: block;
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -1px;
-        color: #30332d
-    }
-
-    .crumb {
-        margin-left: 16px;
-        gap: 6px;
-        font-size: 12px
-    }
-
-    .crumb span:first-child,
-    .crumb-slash {
-        display: none
-    }
-
-    .topbar-actions {
-        gap: 9px
-    }
-
-    .service-pill {
-        font-size: 8px;
-        padding: 6px 8px
     }
 
     .icon-button {
@@ -1720,22 +1392,7 @@ select:focus-visible {
 
 /* Readability pass: increase the small labels and controls throughout the app. */
 :root{font-size:16px}
-.sidebar{width:260px;padding-left:20px;padding-right:20px}
 .main-area{margin-left:260px}
-.topbar{height:70px;padding:0 48px}
-.brand{font-size:25px;gap:12px}
-.brand-mark{width:40px;height:40px}
-.side-label{font-size:10px;margin-top:44px}
-.nav-item{font-size:14px;padding:13px 13px;gap:13px}
-.table-card{padding:16px}
-.table-card-top{font-size:10px}
-.table-card>strong{font-size:23px}
-.table-card>span,.table-card-bottom{font-size:12px}
-.table-card-bottom b{font-size:13px}
-.profile strong{font-size:12px}
-.profile small{font-size:10px}
-.crumb{font-size:13px}
-.service-pill{font-size:12px;padding:8px 12px}
 .content{max-width:1320px;padding-left:58px;padding-right:58px}
 .welcome-row h1{font-size:48px}
 .eyebrow{font-size:10px;letter-spacing:1.3px}
@@ -1808,19 +1465,12 @@ select:focus-visible {
 .session-closed-banner small{font-size:11px}
 
 @media(max-width:1100px){
-  .sidebar{width:230px}
   .main-area{margin-left:230px}
   .content{padding-left:36px;padding-right:36px}
-  .topbar{padding-left:32px;padding-right:32px}
   .dish-art{height:140px}
 }
 @media(max-width:760px){
-  .sidebar{width:auto;height:62px;padding:5px 8px}
   .main-area{margin-left:0;padding-bottom:62px}
-  .topbar{height:60px;padding:0 17px}
-  .mobile-brand{font-size:20px}
-  .crumb{font-size:11px}
-  .service-pill{font-size:10px;padding:7px 9px}
   .content{padding:30px 18px 88px}
   .welcome-row h1{font-size:38px}
   .subheading{font-size:13px}
@@ -1837,7 +1487,6 @@ select:focus-visible {
   .dish-title-row>strong{font-size:13px}
   .dish-info p{font-size:12px;min-height:unset}
   .add-button,.unavailable-copy{font-size:12px}
-  .nav-item{font-size:9px}
   .cart-dock{bottom:6px;gap:9px;padding:11px}
   .cart-dock-copy strong{font-size:11px}
   .cart-dock-copy span{font-size:9px}
