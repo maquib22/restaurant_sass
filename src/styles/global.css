@@ -724,84 +724,6 @@ select:focus-visible {
     margin-bottom: 30px
 }
 
-.queue-stat {
-    height: 67px;
-    min-width: 117px;
-    background: #e9eee5;
-    border: 1px solid #dfe6db;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px
-}
-
-.queue-stat strong {
-    font-family: var(--font-restaurant-display);
-    font-size: 31px;
-    font-weight: 400;
-    color: #355a42
-}
-
-.queue-stat span {
-    font-size: 8px;
-    letter-spacing: 1px;
-    line-height: 1.5;
-    color: #788073
-}
-
-.ops-summary {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    background: #efeee8;
-    padding: 12px 15px;
-    border-radius: 7px;
-    margin-bottom: 17px;
-    color: #686a63;
-    font-size: 12px
-}
-
-.ops-summary>span {
-    display: flex;
-    align-items: center;
-    gap: 6px
-}
-
-.ops-summary b {
-    color: #363931;
-    font-size: 12px
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%
-}
-
-.status-dot.new {
-    background: #cf8a55
-}
-
-.status-dot.preparing {
-    background: #d3ac54
-}
-
-.status-dot.ready {
-    background: #6b9c70
-}
-
-.ops-summary-time {
-    margin-left: auto;
-    color: #97988f
-}
-
-.order-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px
-}
-
 .order-action {
     display: flex;
     align-items: center;
@@ -862,43 +784,6 @@ select:focus-visible {
     font-size: 11px;
     margin: 0;
     color: #909189
-}
-
-.staff-bill-panel {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 16px;
-    background: #eef0e9;
-    border: 1px solid #e6e9e0;
-    border-radius: 8px;
-    margin-bottom: 32px
-}
-
-.staff-bill-panel h2 {
-    font-family: var(--font-restaurant-display);
-    font-size: 20px;
-    font-weight: 400;
-    margin: 5px 0 0
-}
-
-.staff-bill-panel>strong {
-    margin-left: auto;
-    font-size: 18px
-}
-
-.secondary-button {
-    border: 1px solid #d8ded4;
-    color: #4e6753;
-    background: #f7f8f4;
-    border-radius: 5px;
-    padding: 9px 12px;
-    font-size: 12px;
-    font-weight: 600
-}
-
-.staff-orders-title {
-    margin-bottom: 15px !important
 }
 
 .more-button {
@@ -1138,57 +1023,6 @@ select:focus-visible {
         font-size: 34px
     }
 
-    .queue-stat {
-        min-width: 85px;
-        height: 58px;
-        gap: 7px
-    }
-
-    .queue-stat strong {
-        font-size: 25px
-    }
-
-    .queue-stat span {
-        font-size: 7px
-    }
-
-    .ops-summary {
-        gap: 9px;
-        flex-wrap: wrap;
-        font-size: 12px;
-        padding: 10px
-    }
-
-    .ops-summary>span {
-        gap: 4px
-    }
-
-    .ops-summary-time {
-        display: none !important
-    }
-
-    .order-grid {
-        grid-template-columns: 1fr
-    }
-
-    .staff-bill-panel {
-        gap: 9px;
-        padding: 12px
-    }
-
-    .staff-bill-panel h2 {
-        font-size: 17px
-    }
-
-    .staff-bill-panel>strong {
-        font-size: 14px
-    }
-
-    .secondary-button {
-        padding: 8px;
-        font-size: 8px
-    }
-
     .bill-row {
         gap: 8px;
         font-size: 12px
@@ -1288,15 +1122,6 @@ select:focus-visible {
 .bill-row button{font-size:12px}
 .bill-hint{font-size:11px}
 .ops-view{padding-top:56px}
-.ops-summary{font-size:12px;padding:14px 17px}
-.ops-summary b{font-size:12px}
-.queue-stat{height:76px;min-width:130px}
-.queue-stat strong{font-size:36px}
-.queue-stat span{font-size:9px}
-.staff-bill-panel{padding:19px}
-.staff-bill-panel h2{font-size:23px}
-.staff-bill-panel>strong{font-size:20px}
-.secondary-button{font-size:11px;padding:11px 14px}
 .empty-state h2{font-size:24px}
 .empty-state p{font-size:13px}
 .toast{font-size:13px;padding:14px 17px}
@@ -1334,11 +1159,6 @@ select:focus-visible {
   .cart-dock .primary-button{font-size:10px;padding:11px 10px}
   .ops-view{padding-top:35px}
   .ops-heading h1{font-size:37px}
-  .ops-summary{font-size:10px;gap:12px}
-  .ops-summary b{font-size:10px}
-  .queue-stat{min-width:92px;height:62px}
-  .queue-stat strong{font-size:27px}
-  .queue-stat span{font-size:7px}
   .order-id{font-size:12px}
   .order-line,.order-line strong{font-size:11px}
   .order-card-foot{font-size:10px}
