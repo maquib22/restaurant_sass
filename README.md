@@ -31,10 +31,9 @@ Supported keys are `brand`, `brandDark`, `surface`, `ink`, `muted`, `border`,
 be checked for accessible contrast. Configuration is currently a local demo;
 there is no tenant resolver or remote theme service.
 
-The existing stylesheet is retained during migration. Tailwind's preflight reset
-is intentionally disabled so it does not change existing screens. Existing
-literal colors and styles will not respond to theme overrides until migrated to
-the semantic tokens. Run `node --test` for the theme utility tests and
+Global CSS contains the theme tokens and baseline styles. Tailwind's preflight
+reset remains disabled to preserve existing browser behavior. Some component
+colors are literal values and do not respond to theme overrides. Run `node --test` for the theme utility tests and
 `npm run build` for the production build. No lint script is configured yet.
 
 ## Included in this first pass
