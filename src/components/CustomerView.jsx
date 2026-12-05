@@ -21,20 +21,20 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
   const filteredMenu = useMemo(() => menu.filter((item) => (category === 'All' || item.category === category) && item.name.toLowerCase().includes(search.toLowerCase())), [menu, category, search]);
 
   return (
-    <section className="content customer-view">
-      <div className="welcome-row">
+    <section className="mx-auto max-w-[1320px] px-[18px] pt-[30px] pb-[100px] max-[390px]:px-[14px] min-[761px]:px-[36px] min-[761px]:pt-[44px] min-[761px]:pb-[100px] min-[1101px]:px-[58px]">
+      <div className="flex items-center justify-between gap-[10px] min-[761px]:gap-[30px]">
         <div>
-          <div className="eyebrow"><span className="live-dot"/> TABLE {restaurant.table.id} <span className="eyebrow-sep">·</span> {restaurant.serviceLabel.toUpperCase()}</div>
-          <h1>Good food, <em>good company.</em></h1>
-          <p className="subheading">Welcome to {restaurant.name}. Browse the menu and add dishes to your table’s order.</p>
+          <div className="flex items-center gap-2 text-[9px] font-bold tracking-[1.3px] text-[#7a8073] min-[761px]:text-[10px]"><span className="inline-block h-[7px] w-[7px] rounded-full bg-[#66a276] shadow-[0_0_0_3px_#66a27620]"/> TABLE {restaurant.table.id} <span className="text-[#c5c2b9]">·</span> {restaurant.serviceLabel.toUpperCase()}</div>
+          <h1 className="mt-3 mb-[9px] font-display text-[38px] leading-[1.12] font-normal tracking-[-.8px] max-[390px]:text-[33px] min-[761px]:mt-[14px] min-[761px]:text-[48px]">Good food, <em className="font-normal text-[#486c52]">good company.</em></h1>
+          <p className="m-0 max-w-[650px] text-[13px] leading-[1.7] text-[#85867f] min-[761px]:text-[14px]">Welcome to {restaurant.name}. Browse the menu and add dishes to your table’s order.</p>
         </div>
-        <div className="table-number"><span>YOUR TABLE</span><strong>{restaurant.table.id}</strong></div>
+        <div className="flex h-[52px] w-[52px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e4e1d9] min-[761px]:h-[63px] min-[761px]:w-[63px]"><span className="text-[6px] tracking-[.8px] text-[#8a8a82] min-[761px]:text-[7px]">YOUR TABLE</span><strong className="mt-[2px] font-display text-[18px] font-normal min-[761px]:text-[21px]">{restaurant.table.id}</strong></div>
       </div>
 
       {sessionClosed ? (
         <div className="mt-[27px] flex min-h-[58px] items-center gap-[11px] rounded-[7px] border border-[#dce7d8] bg-[#e9efe5] px-[14px] py-[11px]"><span className="grid h-[27px] w-[27px] shrink-0 place-items-center rounded-full bg-[#d9e8d5] text-[#426b4a]"><Icon name="check" size={16}/></span><div><strong className="block font-serif text-[17px] font-normal text-[#3c5942]">Thanks for dining with us.</strong><small className="mt-[3px] block text-[11px] text-[#788274]">This Table {restaurant.table.id} session has been paid in test mode and is now closed.</small></div></div>
       ) : (
-        <div className="notice-strip"><span className="notice-icon">✦</span><span>Everything is made fresh to order.</span><span className="notice-right">Have an allergy? Just ask our team.</span></div>
+        <div className="mt-5 flex min-h-[46px] items-start gap-[9px] rounded-[7px] bg-[#f0eee7] px-4 py-[10px] text-[11px] leading-[1.4] text-[#6d7068] min-[761px]:mt-[27px] min-[761px]:items-center min-[761px]:py-0 min-[761px]:text-[12px]"><span className="text-[#b4784f]">✦</span><span>Everything is made fresh to order.</span><span className="ml-auto hidden text-[#93938b] min-[761px]:inline">Have an allergy? Just ask our team.</span></div>
       )}
 
       <div className="mt-[34px] flex scroll-mt-5 flex-col items-stretch justify-between gap-5 min-[761px]:flex-row min-[761px]:items-center" id="menu">
@@ -42,9 +42,9 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
         <label className="flex h-10 w-full items-center gap-[6px] rounded-[6px] border border-[#e4e2dc] bg-[#fbfaf7] px-[9px] text-[#898a82] min-[761px]:w-[190px]"><span className="-rotate-[15deg] text-[20px] leading-none">⌕</span><input className="w-full border-0 bg-transparent text-[12px] text-ink outline-none placeholder:text-[#aaa9a2]" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a dish" aria-label="Find a dish"/></label>
       </div>
 
-      <div className="section-heading">
-        <div><span className="section-kicker">FROM OUR KITCHEN</span><h2>{category === 'All' ? 'The menu' : category}</h2></div>
-        <span className="menu-count">{filteredMenu.filter(isItemAvailable).length} dishes</span>
+      <div className="mt-[23px] mb-[15px] flex items-end justify-between min-[761px]:mt-7">
+        <div><span className="text-[10px] font-bold tracking-[1.35px] text-[#8b8c84]">FROM OUR KITCHEN</span><h2 className="mt-[5px] mb-0 font-display text-[26px] font-normal tracking-[-.3px] min-[761px]:text-[29px]">{category === 'All' ? 'The menu' : category}</h2></div>
+        <span className="pb-1 text-[12px] text-[#9a9b93]">{filteredMenu.filter(isItemAvailable).length} dishes</span>
       </div>
 
       <div className="grid grid-cols-1 gap-[14px] min-[761px]:grid-cols-2 min-[761px]:gap-[18px] min-[1101px]:grid-cols-3">
@@ -89,12 +89,12 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
       <section className="mt-[52px] scroll-mt-5 border-t border-border pt-[30px]" id="orders" aria-labelledby="customer-orders-title">
         {orders.length > 0 ? (
           <>
-          <div className="section-heading compact"><div><span className="section-kicker">AT YOUR TABLE</span><h2 id="customer-orders-title">Your orders</h2></div><span className="menu-count">{orders.length} rounds</span></div>
+          <div className="mb-[15px] flex items-end justify-between"><div><span className="text-[10px] font-bold tracking-[1.35px] text-[#8b8c84]">AT YOUR TABLE</span><h2 className="mt-[5px] mb-0 font-display text-[26px] font-normal tracking-[-.3px]" id="customer-orders-title">Your orders</h2></div><span className="pb-1 text-[12px] text-[#9a9b93]">{orders.length} rounds</span></div>
           {orders.map((order) => <OrderCard key={order.id} order={order} restaurant={restaurant} customer/>)}
           <div className="mt-[14px] flex items-center gap-2 rounded-[7px] bg-[#eeeee8] p-4 text-[12px] text-[#75766f] min-[761px]:gap-[15px]"><span>Current shared bill</span><strong className="text-[15px] text-[#343731]">{formatCurrency(billTotal, restaurant)}</strong><button className="ml-auto flex items-center gap-[6px] border-0 bg-transparent text-[12px] font-semibold text-[#44614b] disabled:cursor-not-allowed disabled:text-[#92938b]" onClick={onCheckout} disabled={sessionClosed || !allOrdersServed || billTotal <= 0}>{sessionClosed ? 'Paid' : allOrdersServed ? <>Pay bill <Icon name="arrow" size={15}/></> : 'Pay after serving'}</button></div>
           {!sessionClosed && !allOrdersServed && <p className="mt-2 mb-0 text-right text-[11px] text-[#999a92]">Your bill is ready to pay once every round has been served.</p>}
           </>
-        ) : <><h2 id="customer-orders-title">Your orders</h2><p>You haven't placed any orders yet.</p></>}
+        ) : <><h2 className="mt-[5px] mb-0 font-display text-[26px] font-normal tracking-[-.3px]" id="customer-orders-title">Your orders</h2><p>You haven't placed any orders yet.</p></>}
       </section>
       <CustomerFooter restaurant={restaurant} />
       <CustomerNavigation className="fixed inset-x-0 bottom-0 z-4 justify-around gap-0 border-t border-[#e7e5df] bg-[#fbfaf7] px-3 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] [&_a]:flex [&_a]:min-h-11 [&_a]:flex-1 [&_a]:items-center [&_a]:justify-center [&_a]:text-sm min-[761px]:hidden" />
