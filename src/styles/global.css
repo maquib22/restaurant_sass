@@ -901,143 +901,6 @@ select:focus-visible {
     margin-bottom: 15px !important
 }
 
-.admin-add {
-    align-self: center;
-    background: #365d49;
-    color: white
-}
-
-.admin-add:hover {
-    background: #2e513e
-}
-
-.admin-note {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 13px;
-    background: #f0eee6;
-    border: 1px solid #e9e7de;
-    border-radius: 6px;
-    color: #777870;
-    font-size: 12px;
-    margin-bottom: 18px
-}
-
-.admin-note>span {
-    font-size: 14px;
-    color: #9a875f
-}
-
-.admin-table-wrap {
-    border: 1px solid #e9e7e1;
-    border-radius: 8px;
-    background: white;
-    overflow: auto
-}
-
-.admin-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px
-}
-
-.admin-table th {
-    text-align: left;
-    padding: 12px 15px;
-    background: #faf9f6;
-    color: #999991;
-    font-size: 8px;
-    letter-spacing: 1px;
-    font-weight: 700;
-    border-bottom: 1px solid #efeee9
-}
-
-.admin-table td {
-    padding: 11px 15px;
-    border-bottom: 1px solid #f0efeb
-}
-
-.admin-table tr:last-child td {
-    border-bottom: 0
-}
-
-.admin-dish {
-    display: flex;
-    align-items: center;
-    gap: 10px
-}
-
-.admin-dish>span {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    display: grid;
-    place-items: center;
-    background: #f1f0e9;
-    font-size: 17px
-}
-
-.admin-dish strong,
-.admin-dish small {
-    display: block
-}
-
-.admin-dish strong {
-    font-family: var(--font-restaurant-display);
-    font-size: 13px;
-    font-weight: 400
-}
-
-.admin-dish small {
-    font-size: 8px;
-    color: #9a9b93;
-    margin-top: 4px;
-    max-width: 270px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis
-}
-
-.admin-category {
-    font-size: 12px;
-    color: #74766e;
-    background: #f4f3ee;
-    padding: 5px 8px;
-    border-radius: 14px
-}
-
-.admin-price {
-    font-size: 12px;
-    font-weight: 600
-}
-
-.availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 0;
-    background: none;
-    color: #a09f97;
-    font-size: 12px;
-    padding: 5px 0
-}
-
-.availability span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #bcbcb4
-}
-
-.availability.is-available {
-    color: #5f7c62
-}
-
-.availability.is-available span {
-    background: #6b9c70
-}
-
 .more-button {
     background: transparent;
     border: 0;
@@ -1326,20 +1189,6 @@ select:focus-visible {
         font-size: 8px
     }
 
-    .admin-table-wrap {
-        margin: 0 -4px
-    }
-
-    .admin-add {
-        font-size: 8px;
-        padding: 10px
-    }
-
-    .admin-note {
-        font-size: 12px;
-        line-height: 1.45
-    }
-
     .bill-row {
         gap: 8px;
         font-size: 12px
@@ -1448,15 +1297,6 @@ select:focus-visible {
 .staff-bill-panel h2{font-size:23px}
 .staff-bill-panel>strong{font-size:20px}
 .secondary-button{font-size:11px;padding:11px 14px}
-.admin-note{font-size:12px;padding:13px 15px}
-.admin-table th{font-size:10px;padding:14px 17px}
-.admin-table td{padding:14px 17px}
-.admin-dish>span{width:38px;height:38px;font-size:20px}
-.admin-dish strong{font-size:15px}
-.admin-dish small{font-size:10px}
-.admin-category{font-size:11px}
-.admin-price{font-size:12px}
-.availability{font-size:11px}
 .empty-state h2{font-size:24px}
 .empty-state p{font-size:13px}
 .toast{font-size:13px;padding:14px 17px}
@@ -1502,10 +1342,6 @@ select:focus-visible {
   .order-id{font-size:12px}
   .order-line,.order-line strong{font-size:11px}
   .order-card-foot{font-size:10px}
-  .admin-table th{font-size:9px}
-  .admin-dish strong{font-size:14px}
-  .admin-dish small{font-size:9px}
-  .admin-category,.admin-price,.availability{font-size:10px}
 }
 @media(max-width:390px){
   .content{padding-left:14px;padding-right:14px}
@@ -1514,14 +1350,7 @@ select:focus-visible {
   .cart-dock-copy span{display:none}
   .cart-dock .primary-button{font-size:9px;padding:10px 8px}
 }
-
-.admin-table{min-width:760px}
-.stock-control{display:inline-flex;align-items:center;gap:7px;margin:0;color:#85877f;font-size:11px}
-.stock-control input{width:68px;height:34px;border:1px solid #deded7;border-radius:5px;background:#fff;padding:0 8px;color:#343730;font:inherit;text-align:center}
-.stock-control input:focus{outline:2px solid #b3cdbb;outline-offset:1px}
-.availability:disabled{cursor:not-allowed;opacity:.8}
 .quantity-control button:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:760px){.admin-table{min-width:780px}.stock-control{font-size:10px}.stock-control input{height:32px}}
 
 .customer-navigation{display:flex;align-items:center;gap:20px}
 .customer-navigation a{color:#365d49;font-size:12px;text-decoration:none}
