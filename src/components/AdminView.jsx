@@ -4,9 +4,9 @@ import { getStockRemaining, isItemAvailable } from '../utils/inventory.js';
 
 export default function AdminView({ menu, onToggleAvailability, onStockChange, onAddDish, restaurant }) {
   return (
-    <section className="content ops-view">
-      <div className="welcome-row ops-heading">
-        <div><div className="eyebrow">RESTAURANT SETTINGS</div><h1>Menu <em>setup.</em></h1><p className="subheading">Keep your dishes, prices, and availability up to date.</p></div>
+    <section className="mx-auto max-w-[1320px] px-[18px] pt-[35px] pb-[88px] max-[390px]:px-[14px] min-[761px]:px-[36px] min-[761px]:pt-[56px] min-[761px]:pb-[100px] min-[1101px]:px-[58px]">
+      <div className="mb-[21px] flex items-start justify-between gap-[10px] min-[761px]:mb-[30px] min-[761px]:items-center min-[761px]:gap-[30px]">
+        <div><div className="flex items-center gap-2 text-[9px] font-bold tracking-[1.3px] text-[#7a8073] min-[761px]:text-[10px]">RESTAURANT SETTINGS</div><h1 className="mt-3 mb-[9px] font-display text-[37px] leading-[1.12] font-normal tracking-[-.8px] min-[761px]:mt-[14px] min-[761px]:text-[48px]">Menu <em className="font-normal text-[#486c52]">setup.</em></h1><p className="m-0 max-w-[650px] text-[13px] leading-[1.7] text-[#85867f] min-[761px]:text-[14px]">Keep your dishes, prices, and availability up to date.</p></div>
         <button className="inline-flex items-center justify-center gap-[10px] self-center whitespace-nowrap rounded-[6px] border-0 bg-brand p-[10px] text-[8px] font-semibold text-white hover:bg-brand-dark min-[761px]:px-4 min-[761px]:py-[13px] min-[761px]:text-[12px]" onClick={onAddDish}><Icon name="plus" size={16}/> Add a dish</button>
       </div>
       <div className="mb-[18px] flex items-center gap-2 rounded-[6px] border border-[#e9e7de] bg-[#f0eee6] px-[15px] py-[13px] text-[12px] leading-[1.45] text-[#777870]"><span className="text-[14px] text-[#9a875f]">ⓘ</span> Changes here update this demo menu immediately. Database sync will be added with the backend.</div>
