@@ -276,51 +276,6 @@ select:focus-visible {
     min-height: 100vh
 }
 
-.topbar {
-    height: 64px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    padding: 0 42px;
-    background: #fbfaf7
-}
-
-.crumb {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 11px;
-    color: #94958d
-}
-
-.crumb strong {
-    color: #464841;
-    font-weight: 600
-}
-
-.crumb-slash {
-    color: #c6c5bf
-}
-
-.topbar-actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 15px
-}
-
-.service-pill {
-    font-size: 12px;
-    color: #627362;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: #edf2eb;
-    border: 1px solid #e4eae1;
-    padding: 7px 10px;
-    border-radius: 20px
-}
-
 .icon-button {
     width: 30px;
     height: 30px;
@@ -330,16 +285,6 @@ select:focus-visible {
     place-items: center;
     color: #676b64;
     background: transparent
-}
-
-.avatar.mini {
-    width: 27px;
-    height: 27px;
-    font-size: 8px
-}
-
-.mobile-brand {
-    display: none
 }
 
 .content {
@@ -1342,10 +1287,6 @@ select:focus-visible {
     .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
-
-    .topbar {
-        padding: 0 32px
-    }
 }
 
 @media(max-width:760px) {
@@ -1400,39 +1341,6 @@ select:focus-visible {
     .main-area {
         margin-left: 0;
         padding-bottom: 57px
-    }
-
-    .topbar {
-        height: 54px;
-        padding: 0 17px
-    }
-
-    .mobile-brand {
-        display: block;
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -1px;
-        color: #30332d
-    }
-
-    .crumb {
-        margin-left: 16px;
-        gap: 6px;
-        font-size: 12px
-    }
-
-    .crumb span:first-child,
-    .crumb-slash {
-        display: none
-    }
-
-    .topbar-actions {
-        gap: 9px
-    }
-
-    .service-pill {
-        font-size: 8px;
-        padding: 6px 8px
     }
 
     .icon-button {
@@ -1722,7 +1630,6 @@ select:focus-visible {
 :root{font-size:16px}
 .sidebar{width:260px;padding-left:20px;padding-right:20px}
 .main-area{margin-left:260px}
-.topbar{height:70px;padding:0 48px}
 .brand{font-size:25px;gap:12px}
 .brand-mark{width:40px;height:40px}
 .side-label{font-size:10px;margin-top:44px}
@@ -1734,8 +1641,6 @@ select:focus-visible {
 .table-card-bottom b{font-size:13px}
 .profile strong{font-size:12px}
 .profile small{font-size:10px}
-.crumb{font-size:13px}
-.service-pill{font-size:12px;padding:8px 12px}
 .content{max-width:1320px;padding-left:58px;padding-right:58px}
 .welcome-row h1{font-size:48px}
 .eyebrow{font-size:10px;letter-spacing:1.3px}
@@ -1811,16 +1716,11 @@ select:focus-visible {
   .sidebar{width:230px}
   .main-area{margin-left:230px}
   .content{padding-left:36px;padding-right:36px}
-  .topbar{padding-left:32px;padding-right:32px}
   .dish-art{height:140px}
 }
 @media(max-width:760px){
   .sidebar{width:auto;height:62px;padding:5px 8px}
   .main-area{margin-left:0;padding-bottom:62px}
-  .topbar{height:60px;padding:0 17px}
-  .mobile-brand{font-size:20px}
-  .crumb{font-size:11px}
-  .service-pill{font-size:10px;padding:7px 9px}
   .content{padding:30px 18px 88px}
   .welcome-row h1{font-size:38px}
   .subheading{font-size:13px}
