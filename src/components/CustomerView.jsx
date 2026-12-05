@@ -74,15 +74,15 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
         ))}
       </div>
 
-      <div className="service-footnote"><span>✳</span> Please let our team know about any dietary requirements.</div>
+      <div className="mt-6 flex items-center gap-[7px] text-[11px] text-[#92938c]"><span className="text-[15px] text-[#a47d54]">✳</span> Please let our team know about any dietary requirements.</div>
 
       {cartCount > 0 && !sessionClosed && (
-        <div className="cart-dock">
-          <div className="cart-dock-icon"><Icon name="bag" size={20}/><span>{cartCount}</span></div>
-          <div className="cart-dock-copy"><strong>{cartCount} {cartCount === 1 ? 'item' : 'items'} in your order</strong><span>Added to your table’s bill</span></div>
-          <div className="cart-dock-total">{formatCurrency(cartTotal, restaurant)}</div>
-          <button className="primary-button" onClick={placeOrder} disabled={unavailableCartItems.length > 0}>{unavailableCartItems.length ? 'Check your cart' : <>Send to kitchen <Icon name="arrow" size={16}/></>}</button>
-          {unavailableCartItems.length > 0 && <div className="cart-warning">Some dishes no longer have enough stock. <button onClick={removeUnavailableFromCart}>Update cart</button></div>}
+        <div className="sticky bottom-[75px] z-2 my-5 mb-[14px] flex min-h-[78px] flex-wrap items-center gap-[9px] rounded-[9px] bg-[#2f4938] p-[11px] text-white shadow-[0_9px_28px_#2b3c2d33] min-[761px]:bottom-[17px] min-[761px]:gap-[14px] min-[761px]:px-[17px] min-[761px]:py-[14px]">
+          <div className="relative grid h-[42px] w-[42px] place-items-center rounded-[7px] bg-[#49644f]"><Icon name="bag" size={20}/><span className="absolute -top-[5px] -right-[5px] grid h-4 min-w-4 place-items-center rounded-full bg-[#e2ad75] text-[12px] font-bold text-[#312b22]">{cartCount}</span></div>
+          <div><strong className="block text-[11px] font-semibold min-[761px]:text-[13px]">{cartCount} {cartCount === 1 ? 'item' : 'items'} in your order</strong><span className="mt-1 block text-[9px] text-[#c0c9bd] max-[390px]:hidden min-[761px]:text-[11px]">Added to your table’s bill</span></div>
+          <div className="ml-auto pr-2 text-[12px] font-semibold min-[761px]:text-[16px]">{formatCurrency(cartTotal, restaurant)}</div>
+          <button className="inline-flex items-center justify-center gap-[10px] whitespace-nowrap rounded-[6px] border-0 bg-[#e8c39f] px-[10px] py-[11px] text-[10px] font-semibold text-[#322f28] hover:bg-[#f0d2b4] disabled:cursor-not-allowed disabled:opacity-55 max-[390px]:px-2 max-[390px]:py-[10px] max-[390px]:text-[9px] min-[761px]:px-4 min-[761px]:py-[13px] min-[761px]:text-[12px]" onClick={placeOrder} disabled={unavailableCartItems.length > 0}>{unavailableCartItems.length ? 'Check your cart' : <>Send to kitchen <Icon name="arrow" size={16}/></>}</button>
+          {unavailableCartItems.length > 0 && <div className="ml-[49px] mr-[3px] mb-[2px] basis-full text-[11px] text-[#f5d9c1]">Some dishes no longer have enough stock. <button className="border-0 bg-transparent pl-[3px] text-[11px] text-[#f0c494] underline" onClick={removeUnavailableFromCart}>Update cart</button></div>}
         </div>
       )}
 
