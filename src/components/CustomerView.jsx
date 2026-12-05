@@ -90,7 +90,7 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
         ) : <><h2 id="customer-orders-title">Your orders</h2><p>You haven't placed any orders yet.</p></>}
       </section>
       <CustomerFooter restaurant={restaurant} />
-      <CustomerNavigation className="customer-mobile-nav" />
+      <CustomerNavigation className="fixed inset-x-0 bottom-0 z-[4] justify-around gap-0 border-t border-[#e7e5df] bg-[#fbfaf7] px-3 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] [&_a]:flex [&_a]:min-h-11 [&_a]:flex-1 [&_a]:items-center [&_a]:justify-center [&_a]:text-sm min-[761px]:hidden" />
     </section>
   );
 }
