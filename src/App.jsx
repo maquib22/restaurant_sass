@@ -89,7 +89,7 @@ function App() {
     <div className="min-h-screen bg-surface font-body text-ink" style={restaurantThemeStyles(restaurantConfig.theme)}>
       <Sidebar role={role} onRoleChange={setRole} activeOrderCount={activeOrders.length} billTotal={billTotal} restaurant={restaurantConfig}/>
 
-      <main className="min-h-screen pb-[57px] min-[761px]:ml-[218px] min-[761px]:pb-0 min-[1101px]:ml-[248px]">
+      <main className="min-h-screen pb-[62px] min-[761px]:ml-[230px] min-[761px]:pb-0 min-[1101px]:ml-[260px]">
         <Topbar role={role} restaurant={restaurantConfig}/>
         {role === 'customer' && (
           <CustomerView
