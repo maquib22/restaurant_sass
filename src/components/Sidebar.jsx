@@ -25,7 +25,7 @@ export default function Sidebar({ role, onRoleChange, activeOrderCount, billTota
       </nav>
       <div className="hidden flex-1 min-[761px]:block"/>
       <div className="mx-1 mt-3 mb-4 hidden rounded-[10px] border border-[#dce1d7] bg-[#e6e9df] p-4 min-[761px]:block">
-        <div className="flex items-center gap-[7px] text-[10px] font-bold tracking-[1.05px] text-[#687664]"><span className="live-dot"/> TABLE SESSION</div>
+        <div className="flex items-center gap-[7px] text-[10px] font-bold tracking-[1.05px] text-[#687664]"><span className="inline-block h-[7px] w-[7px] rounded-full bg-[#66a276] shadow-[0_0_0_3px_#66a27620]"/> TABLE SESSION</div>
         <strong className="mt-[10px] mb-[2px] block font-display text-[23px] font-normal">Table {restaurant.table.id}</strong><span className="text-[12px] text-[#777c71]">Started at {restaurant.table.startedAt}</span>
         <div className="mt-[13px] mb-[10px] h-px bg-[#d3d9cd]"/>
         <div className="flex justify-between text-[12px] text-[#74776e]"><span>Current bill</span><b className="text-[13px] text-[#374c3b]">{formatCurrency(billTotal, restaurant)}</b></div>
