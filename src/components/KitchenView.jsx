@@ -7,9 +7,9 @@ export default function KitchenView({ orders, activeOrders, onAdvance, restauran
   const count = (status) => orders.filter((order) => order.status === status).length;
 
   return (
-    <section className="content ops-view">
-      <div className="welcome-row ops-heading">
-        <div><div className="eyebrow"><span className="live-dot"/> LIVE ORDER QUEUE</div><h1>Kitchen <em>display.</em></h1><p className="subheading">Keep the line moving. Orders update as soon as the table sends a new round.</p></div>
+    <section className="mx-auto max-w-[1320px] px-[18px] pt-[35px] pb-[88px] max-[390px]:px-[14px] min-[761px]:px-[36px] min-[761px]:pt-[56px] min-[761px]:pb-[100px] min-[1101px]:px-[58px]">
+      <div className="mb-[21px] flex items-start justify-between gap-[10px] min-[761px]:mb-[30px] min-[761px]:items-center min-[761px]:gap-[30px]">
+        <div><div className="flex items-center gap-2 text-[9px] font-bold tracking-[1.3px] text-[#7a8073] min-[761px]:text-[10px]"><span className="inline-block h-[7px] w-[7px] rounded-full bg-[#66a276] shadow-[0_0_0_3px_#66a27620]"/> LIVE ORDER QUEUE</div><h1 className="mt-3 mb-[9px] font-display text-[37px] leading-[1.12] font-normal tracking-[-.8px] min-[761px]:mt-[14px] min-[761px]:text-[48px]">Kitchen <em className="font-normal text-[#486c52]">display.</em></h1><p className="m-0 max-w-[650px] text-[13px] leading-[1.7] text-[#85867f] min-[761px]:text-[14px]">Keep the line moving. Orders update as soon as the table sends a new round.</p></div>
         <QueueStat count={activeOrders.length}>ACTIVE<br/>ORDERS</QueueStat>
       </div>
       <div className="mb-4.25 flex flex-wrap items-center gap-3 rounded-[7px] bg-[#efeee8] px-[17px] py-[14px] text-[10px] text-[#686a63] min-[761px]:flex-nowrap min-[761px]:gap-[22px] min-[761px]:text-[12px] [&_b]:text-[#363931]">
