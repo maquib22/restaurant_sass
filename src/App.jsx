@@ -11,6 +11,7 @@ import Sidebar from './components/Sidebar.jsx';
 import StaffView from './components/StaffView.jsx';
 import Topbar from './components/Topbar.jsx';
 import { getStockRemaining, isItemAvailable } from './utils/inventory.js';
+import { restaurantThemeStyles } from './utils/restaurantTheme.js';
 
 const initialOrders = [
   { id: 'R-104', round: 1, time: '12:18 PM', status: 'Preparing', items: [{ name: 'Wild mushroom risotto', quantity: 1, price: 580 }, { name: 'Blood orange spritz', quantity: 2, price: 320 }] },
@@ -85,7 +86,7 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" style={restaurantThemeStyles(restaurantConfig.theme)}>
       <Sidebar role={role} onRoleChange={setRole} activeOrderCount={activeOrders.length} billTotal={billTotal} restaurant={restaurantConfig}/>
 
       <main className="main-area">
