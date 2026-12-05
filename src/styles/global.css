@@ -1325,82 +1325,6 @@ select:focus-visible {
     }
 }
 
-.modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: #23282080;
-    z-index: 8;
-    display: grid;
-    place-items: center;
-    padding: 20px
-}
-
-.menu-modal {
-    width: min(440px, 100%);
-    background: #fbfaf7;
-    border-radius: 10px;
-    padding: 24px;
-    box-shadow: 0 20px 70px #131a1450
-}
-
-.modal-header {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    margin-bottom: 20px
-}
-
-.modal-header h2 {
-    font-family: var(--font-restaurant-display);
-    font-size: 26px;
-    font-weight: 400;
-    margin: 5px 0 0
-}
-
-.modal-close {
-    border: 0;
-    background: transparent;
-    font-size: 24px;
-    color: #7e7f77;
-    line-height: 1
-}
-
-.menu-modal label {
-    display: grid;
-    gap: 7px;
-    font-size: 12px;
-    color: #666960;
-    margin-bottom: 14px
-}
-
-.menu-modal input,
-.menu-modal select {
-    height: 38px;
-    border: 1px solid #e4e2dc;
-    border-radius: 5px;
-    background: white;
-    padding: 0 10px;
-    color: #33352f;
-    font-size: 11px
-}
-
-.modal-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px
-}
-
-.modal-submit {
-    width: 100%;
-    margin-top: 5px;
-    background: #365d49;
-    color: white
-}
-
-.modal-submit:hover {
-    background: #2e513e
-}
-
 @media(max-width:1100px) {
     .sidebar {
         width: 218px
@@ -1755,10 +1679,6 @@ select:focus-visible {
         bottom: 72px;
         justify-content: center
     }
-
-    .modal-fields {
-        gap: 8px
-    }
 }
 
 @media(max-width:390px) {
@@ -1797,21 +1717,6 @@ select:focus-visible {
 .session-closed-banner small{font-size:9px;color:#788274;margin-top:3px}
 .bill-row button:disabled{color:#92938b;cursor:not-allowed}
 .bill-hint{margin:8px 0 0;text-align:right;font-size:9px;color:#999a92}
-.checkout-rounds{max-height:245px;overflow:auto;border-top:1px solid #eeece6;border-bottom:1px solid #eeece6}
-.checkout-round{padding:12px 0;border-bottom:1px solid #f1f0eb}
-.checkout-round:last-child{border-bottom:0}
-.checkout-round>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
-.checkout-round>div:first-child strong{font-size:10px;color:#485c49}
-.checkout-round>div:first-child span{font-size:9px;color:#8b8d84}
-.checkout-line{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:10px;color:#777970}
-.checkout-line b{font-weight:500;color:#4d5048;white-space:nowrap}
-.checkout-total{display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-size:11px;color:#777970}
-.checkout-total strong{font-size:17px;color:#33362f}
-.test-payment-note{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#f1efe7;border:1px solid #e9e6db;border-radius:6px;margin-bottom:13px;color:#93835f}
-.test-payment-note>span{font-size:14px}
-.test-payment-note p{margin:0;font-size:9px;line-height:1.55;color:#858176}
-.test-payment-note strong{color:#6c624d}
-.checkout-modal .modal-submit{min-height:40px}
 
 /* Readability pass: increase the small labels and controls throughout the app. */
 :root{font-size:16px}
@@ -1898,14 +1803,6 @@ select:focus-visible {
 .empty-state h2{font-size:24px}
 .empty-state p{font-size:13px}
 .toast{font-size:13px;padding:14px 17px}
-.menu-modal{padding:28px}
-.modal-header h2{font-size:29px}
-.menu-modal label{font-size:12px}
-.menu-modal input,.menu-modal select{height:42px;font-size:13px}
-.checkout-round>div:first-child strong,.checkout-line,.checkout-total{font-size:12px}
-.checkout-round>div:first-child span,.test-payment-note p{font-size:11px}
-.checkout-line{padding:6px 0}
-.test-payment-note{padding:12px}
 .cart-warning,.cart-warning button{font-size:11px}
 .session-closed-banner strong{font-size:17px}
 .session-closed-banner small{font-size:11px}
@@ -1960,7 +1857,6 @@ select:focus-visible {
   .admin-dish strong{font-size:14px}
   .admin-dish small{font-size:9px}
   .admin-category,.admin-price,.availability{font-size:10px}
-  .modal-header h2{font-size:26px}
 }
 @media(max-width:390px){
   .content{padding-left:14px;padding-right:14px}
