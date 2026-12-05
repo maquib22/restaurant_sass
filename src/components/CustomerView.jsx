@@ -32,7 +32,7 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
       </div>
 
       {sessionClosed ? (
-        <div className="session-closed-banner"><span><Icon name="check" size={16}/></span><div><strong>Thanks for dining with us.</strong><small>This Table {restaurant.table.id} session has been paid in test mode and is now closed.</small></div></div>
+        <div className="mt-[27px] flex min-h-[58px] items-center gap-[11px] rounded-[7px] border border-[#dce7d8] bg-[#e9efe5] px-[14px] py-[11px]"><span className="grid h-[27px] w-[27px] shrink-0 place-items-center rounded-full bg-[#d9e8d5] text-[#426b4a]"><Icon name="check" size={16}/></span><div><strong className="block font-serif text-[17px] font-normal text-[#3c5942]">Thanks for dining with us.</strong><small className="mt-[3px] block text-[11px] text-[#788274]">This Table {restaurant.table.id} session has been paid in test mode and is now closed.</small></div></div>
       ) : (
         <div className="notice-strip"><span className="notice-icon">✦</span><span>Everything is made fresh to order.</span><span className="notice-right">Have an allergy? Just ask our team.</span></div>
       )}
@@ -86,13 +86,13 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
         </div>
       )}
 
-      <section className="order-history" id="orders" aria-labelledby="customer-orders-title">
+      <section className="mt-[52px] scroll-mt-5 border-t border-border pt-[30px]" id="orders" aria-labelledby="customer-orders-title">
         {orders.length > 0 ? (
           <>
           <div className="section-heading compact"><div><span className="section-kicker">AT YOUR TABLE</span><h2 id="customer-orders-title">Your orders</h2></div><span className="menu-count">{orders.length} rounds</span></div>
           {orders.map((order) => <OrderCard key={order.id} order={order} restaurant={restaurant} customer/>)}
-          <div className="bill-row"><span>Current shared bill</span><strong>{formatCurrency(billTotal, restaurant)}</strong><button onClick={onCheckout} disabled={sessionClosed || !allOrdersServed || billTotal <= 0}>{sessionClosed ? 'Paid' : allOrdersServed ? <>Pay bill <Icon name="arrow" size={15}/></> : 'Pay after serving'}</button></div>
-          {!sessionClosed && !allOrdersServed && <p className="bill-hint">Your bill is ready to pay once every round has been served.</p>}
+          <div className="mt-[14px] flex items-center gap-2 rounded-[7px] bg-[#eeeee8] p-4 text-[12px] text-[#75766f] min-[761px]:gap-[15px]"><span>Current shared bill</span><strong className="text-[15px] text-[#343731]">{formatCurrency(billTotal, restaurant)}</strong><button className="ml-auto flex items-center gap-[6px] border-0 bg-transparent text-[12px] font-semibold text-[#44614b] disabled:cursor-not-allowed disabled:text-[#92938b]" onClick={onCheckout} disabled={sessionClosed || !allOrdersServed || billTotal <= 0}>{sessionClosed ? 'Paid' : allOrdersServed ? <>Pay bill <Icon name="arrow" size={15}/></> : 'Pay after serving'}</button></div>
+          {!sessionClosed && !allOrdersServed && <p className="mt-2 mb-0 text-right text-[11px] text-[#999a92]">Your bill is ready to pay once every round has been served.</p>}
           </>
         ) : <><h2 id="customer-orders-title">Your orders</h2><p>You haven't placed any orders yet.</p></>}
       </section>

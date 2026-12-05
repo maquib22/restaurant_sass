@@ -218,12 +218,6 @@ select:focus-visible {
     padding-bottom: 4px
 }
 
-.order-history {
-    margin-top: 46px;
-    padding-top: 25px;
-    border-top: 1px solid var(--line)
-}
-
 .section-heading.compact {
     margin: 0 0 15px
 }
@@ -341,35 +335,6 @@ select:focus-visible {
     font-size: 11px;
     font-weight: 600;
     color: #373a33
-}
-
-.bill-row {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-top: 14px;
-    background: #eeeee8;
-    padding: 14px;
-    border-radius: 7px;
-    font-size: 12px;
-    color: #75766f
-}
-
-.bill-row strong {
-    font-size: 13px;
-    color: #343731
-}
-
-.bill-row button {
-    margin-left: auto;
-    border: 0;
-    background: transparent;
-    color: #44614b;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600
 }
 
 .ops-view {
@@ -562,11 +527,6 @@ select:focus-visible {
         font-size: 23px
     }
 
-    .order-history {
-        margin-top: 31px;
-        padding-top: 20px
-    }
-
     .ops-view {
         padding-top: 31px
     }
@@ -578,11 +538,6 @@ select:focus-visible {
 
     .ops-heading h1 {
         font-size: 34px
-    }
-
-    .bill-row {
-        gap: 8px;
-        font-size: 12px
     }
 
     .toast {
@@ -599,13 +554,6 @@ select:focus-visible {
         font-size: 29px
     }
 }
-.session-closed-banner{margin-top:27px;min-height:58px;background:#e9efe5;border:1px solid #dce7d8;border-radius:7px;display:flex;align-items:center;gap:11px;padding:11px 14px}
-.session-closed-banner>span{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#d9e8d5;color:#426b4a}
-.session-closed-banner strong,.session-closed-banner small{display:block}
-.session-closed-banner strong{font-family:'DM Serif Display',serif;font-size:15px;font-weight:400;color:#3c5942}
-.session-closed-banner small{font-size:9px;color:#788274;margin-top:3px}
-.bill-row button:disabled{color:#92938b;cursor:not-allowed}
-.bill-hint{margin:8px 0 0;text-align:right;font-size:9px;color:#999a92}
 
 /* Readability pass: increase the small labels and controls throughout the app. */
 :root{font-size:16px}
@@ -618,7 +566,6 @@ select:focus-visible {
 .section-kicker{font-size:10px}
 .section-heading h2{font-size:29px}
 .menu-count{font-size:12px}
-.order-history{margin-top:52px;padding-top:30px}
 .section-heading.compact h2{font-size:26px}
 .order-card{padding:16px 18px}
 .order-id{font-size:13px}
@@ -629,16 +576,10 @@ select:focus-visible {
 .order-card-foot{font-size:11px;padding-top:12px}
 .order-total{font-size:13px}
 .order-action{font-size:11px;padding:9px 11px}
-.bill-row{font-size:12px;padding:16px}
-.bill-row strong{font-size:15px}
-.bill-row button{font-size:12px}
-.bill-hint{font-size:11px}
 .ops-view{padding-top:56px}
 .empty-state h2{font-size:24px}
 .empty-state p{font-size:13px}
 .toast{font-size:13px;padding:14px 17px}
-.session-closed-banner strong{font-size:17px}
-.session-closed-banner small{font-size:11px}
 
 @media(max-width:1100px){
   .main-area{margin-left:230px}
