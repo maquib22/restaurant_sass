@@ -5,7 +5,7 @@ import { createOnboarding, tableUrl } from './onboarding.js';
 const field = 'mt-2 block w-full rounded-md border border-[#d9ddd5] bg-white px-3 py-2 text-sm text-ink';
 const button = 'rounded-md border-0 bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand-dark';
 
-function TableQr({ setup, number }) {
+function TableQr({ setup, number, onReady }) {
   const link = tableUrl(window.location.href, setup, number);
   const [image, setImage] = useState('');
   const [error, setError] = useState(false);
@@ -14,15 +14,15 @@ function TableQr({ setup, number }) {
     setImage('');
     setError(false);
     QRCode.toDataURL(link, { width: 256, margin: 2, errorCorrectionLevel: 'M' }).then((result) => {
-      if (active) setImage(result);
+      if (active) { setImage(result); onReady(link); }
     }).catch(() => { if (active) setError(true); });
     return () => { active = false; };
   }, [link]);
-  return <article className="rounded-xl border border-border bg-white p-4 text-center">
+  return <article className="rounded-xl border border-border bg-white p-4 text-center print:break-inside-avoid">
     <h3 className="m-0 text-base font-semibold">Table {setup.tableLabels[number - 1]}</h3>
     {image ? <img className="mx-auto my-3 h-40 w-40 max-w-full" src={image} alt={`QR code for table ${setup.tableLabels[number - 1]}`} /> : <p className="my-8 text-sm">{error ? 'Could not create QR code.' : 'Creating QR code…'}</p>}
-    <a className="block break-all text-xs text-brand" href={link}>{link}</a>
-    {image && <a className="mt-3 inline-block text-sm font-semibold text-brand" href={image} download={`${setup.slug}-table-${number}.png`}>Download QR</a>}
+    <a className="block break-all text-xs text-brand print:hidden" href={link}>{link}</a>
+    {image && <a className="mt-3 inline-block text-sm font-semibold text-brand print:hidden" href={image} download={`${setup.slug}-table-${number}.png`}>Download QR</a>}
   </article>;
 }
 
@@ -34,6 +34,7 @@ export default function Onboarding({ initialSetup, onSave, onClose, storageError
   const [timeZone, setTimeZone] = useState(initialSetup?.timeZone || 'Asia/Kolkata');
   const [openingHours, setOpeningHours] = useState(initialSetup?.openingHours || '');
   const [tableLabels, setTableLabels] = useState(initialSetup?.tableLabels || []);
+  const [readyLinks, setReadyLinks] = useState({});
   const [error, setError] = useState('');
   const submit = (event) => {
     event.preventDefault();
@@ -43,12 +44,12 @@ export default function Onboarding({ initialSetup, onSave, onClose, storageError
     onSave(setup);
   };
   return <section className="mx-auto max-w-6xl px-5 py-10 pb-28">
-    <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="flex flex-wrap items-start justify-between gap-4 print:hidden">
       <div><p className="m-0 text-xs font-bold uppercase tracking-widest text-muted">Restaurant setup · local demo</p><h1 className="my-3 font-display text-5xl font-normal">Set up your restaurant</h1><p className="max-w-2xl text-sm leading-relaxed text-muted">Add your restaurant and create a unique QR link for each table.</p></div>
       <button className="rounded-md border border-border bg-white px-4 py-2 text-sm" onClick={onClose}>Back to menu setup</button>
     </div>
     <p className="rounded-md bg-[#f0eee6] p-4 text-sm leading-relaxed text-[#686a63]">Demo only: setup is stored in this browser. QR links need this setup in the browser that opens them and are not secure or ready for restaurant use.</p>
-    <form className="mt-6 grid gap-4 rounded-xl border border-border bg-white p-5 sm:grid-cols-2" onSubmit={submit}>
+    <form className="mt-6 grid gap-4 rounded-xl border border-border bg-white p-5 sm:grid-cols-2 print:hidden" onSubmit={submit}>
       <label className="text-sm font-semibold">Restaurant name<input className={field} value={name} onChange={(event) => setName(event.target.value)} required maxLength={80} /></label>
       <label className="text-sm font-semibold">Number of tables<input className={field} type="number" min="1" max="100" step="1" value={count} onChange={(event) => setCount(event.target.value)} required /></label>
       <label className="text-sm font-semibold sm:col-span-2">Address (optional)<input className={field} value={address} onChange={(event) => setAddress(event.target.value)} maxLength={200} /></label>
@@ -59,6 +60,6 @@ export default function Onboarding({ initialSetup, onSave, onClose, storageError
       {(error || storageError) && <p role="alert" className="m-0 text-sm text-red-700 sm:col-span-2">{error || storageError}</p>}
       <div className="sm:col-span-2"><button className={button} type="submit">Save and generate table QR codes</button></div>
     </form>
-    {initialSetup && <section className="mt-8"><h2 className="font-display text-3xl font-normal">Your table codes</h2><p className="text-sm text-muted">{initialSetup.name} · {initialSetup.tableCount} {initialSetup.tableCount === 1 ? 'table' : 'tables'}</p><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: initialSetup.tableCount }, (_, i) => <TableQr key={`${initialSetup.slug}-${i + 1}`} setup={initialSetup} number={i + 1} />)}</div></section>}
+    {initialSetup && <section className="mt-8 print:mt-0"><h2 className="font-display text-3xl font-normal">Your table codes</h2><p className="text-sm text-muted">{initialSetup.name} · {initialSetup.tableCount} {initialSetup.tableCount === 1 ? 'table' : 'tables'}</p><button className={`${button} mb-5 print:hidden disabled:cursor-not-allowed disabled:opacity-50`} type="button" disabled={!Array.from({ length: initialSetup.tableCount }, (_, i) => tableUrl(window.location.href, initialSetup, i + 1)).every((link) => readyLinks[link])} onClick={() => window.print()}>Print all QR codes</button><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3">{Array.from({ length: initialSetup.tableCount }, (_, i) => <TableQr key={`${initialSetup.slug}-${i + 1}`} setup={initialSetup} number={i + 1} onReady={(link) => setReadyLinks((current) => current[link] ? current : { ...current, [link]: true })} />)}</div></section>}
   </section>;
 }

@@ -111,7 +111,7 @@ function App() {
     <div className="min-h-screen bg-surface font-body text-ink" style={restaurantThemeStyles(restaurantConfig.theme)}>
       <Sidebar role={role} onRoleChange={setRole} activeOrderCount={activeOrders.length} billTotal={billTotal} restaurant={restaurantConfig}/>
 
-      <main className="min-h-screen pb-15.5 min-[761px]:ml-57.5 min-[761px]:pb-0 min-[1101px]:ml-65">
+      <main className="min-h-screen pb-15.5 min-[761px]:ml-57.5 min-[761px]:pb-0 min-[1101px]:ml-65 print:ml-0 print:pb-0">
         <Topbar role={role} restaurant={restaurantConfig}/>
         {tableContext.kind === 'invalid' && !setupOpen && <div role="alert" className="mx-auto max-w-3xl p-8 text-sm">This demo QR link cannot be resolved in this browser. The restaurant setup may be missing or the table may be invalid. <button className="text-brand underline" onClick={() => setSetupOpen(true)}>Open restaurant setup</button></div>}
         {setupOpen && <Onboarding initialSetup={setup} onSave={saveSetup} onClose={() => setSetupOpen(false)} storageError={storageError}/>}

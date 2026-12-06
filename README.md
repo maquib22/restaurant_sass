@@ -55,6 +55,8 @@ Open **Menu setup → Restaurant setup & table QR codes**, enter a restaurant na
 generate a QR image and link for each table. Optional unique table labels can be
 edited without changing the corresponding numeric QR link. Currency changes displayed prices;
 opening hours are informational and do not restrict ordering.
+Once all codes have loaded, use **Print all QR codes** to print the sheet or
+save it as a PDF using the browser's print dialog.
 Setup is stored in the current browser's local storage. A QR link resolves only
 in a browser with that same setup; URLs using localhost are only accessible on
 the machine running the app. This is a prototype: table links are predictable,
