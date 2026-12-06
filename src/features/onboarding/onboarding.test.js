@@ -3,10 +3,19 @@ import { strict as assert } from 'node:assert';
 import { createOnboarding, resolveTable, tableUrl } from './onboarding.js';
 
 test('validates a restaurant name and bounded whole table count', () => {
-  assert.deepEqual(createOnboarding(' Café Juniper ', '2'), { name: 'Café Juniper', slug: 'cafe-juniper', tableCount: 2 });
+  assert.deepEqual(createOnboarding(' Café Juniper ', '2'), { name: 'Café Juniper', slug: 'cafe-juniper', tableCount: 2, address: '', openingHours: '', currency: 'INR', timeZone: 'Asia/Kolkata' });
   for (const count of ['', '0', '101', '1.5', '-1']) assert.equal(createOnboarding('Cafe', count), null);
   assert.equal(createOnboarding('   ', 2), null);
   assert.equal(createOnboarding('🍽️', 2), null);
+});
+
+test('validates and normalizes optional restaurant profile fields', () => {
+  const setup = createOnboarding('Cafe', 4, { currency: 'usd', timeZone: 'America/New_York', address: ' 1 Main St ', openingHours: 'Mon–Fri' });
+  assert.equal(setup.currency, 'USD');
+  assert.equal(setup.address, '1 Main St');
+  assert.equal(setup.timeZone, 'America/New_York');
+  assert.equal(createOnboarding('Cafe', 1, { currency: 'US' }), null);
+  assert.equal(createOnboarding('Cafe', 1, { timeZone: 'Mars/Olympus' }), null);
 });
 
 test('table links identify the restaurant and reject invalid table contexts', () => {

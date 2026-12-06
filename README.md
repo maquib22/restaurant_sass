@@ -50,8 +50,10 @@ colors are literal values and do not respond to theme overrides. Run `node --tes
 
 ## Restaurant onboarding and table QR demo
 
-Open **Menu setup → Restaurant setup & table QR codes**, enter a restaurant name
-and 1–100 tables, and save to generate a QR image and link for each table.
+Open **Menu setup → Restaurant setup & table QR codes**, enter a restaurant name,
+1–100 tables, currency, time zone, and optional address and hours, then save to
+generate a QR image and link for each table. Currency changes displayed prices;
+opening hours are informational and do not restrict ordering.
 Setup is stored in the current browser's local storage. A QR link resolves only
 in a browser with that same setup; URLs using localhost are only accessible on
 the machine running the app. This is a prototype: table links are predictable,

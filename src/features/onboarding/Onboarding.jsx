@@ -29,11 +29,15 @@ function TableQr({ setup, number }) {
 export default function Onboarding({ initialSetup, onSave, onClose, storageError }) {
   const [name, setName] = useState(initialSetup?.name || '');
   const [count, setCount] = useState(String(initialSetup?.tableCount || ''));
+  const [address, setAddress] = useState(initialSetup?.address || '');
+  const [currency, setCurrency] = useState(initialSetup?.currency || 'INR');
+  const [timeZone, setTimeZone] = useState(initialSetup?.timeZone || 'Asia/Kolkata');
+  const [openingHours, setOpeningHours] = useState(initialSetup?.openingHours || '');
   const [error, setError] = useState('');
   const submit = (event) => {
     event.preventDefault();
-    const setup = createOnboarding(name, count);
-    if (!setup) { setError('Enter a restaurant name and a whole number of tables from 1 to 100.'); return; }
+    const setup = createOnboarding(name, count, { address, currency, timeZone, openingHours });
+    if (!setup) { setError('Check the restaurant name, table count, three-letter currency code, and time zone (for example, Asia/Kolkata).'); return; }
     setError('');
     onSave(setup);
   };
@@ -46,6 +50,10 @@ export default function Onboarding({ initialSetup, onSave, onClose, storageError
     <form className="mt-6 grid gap-4 rounded-xl border border-border bg-white p-5 sm:grid-cols-2" onSubmit={submit}>
       <label className="text-sm font-semibold">Restaurant name<input className={field} value={name} onChange={(event) => setName(event.target.value)} required maxLength={80} /></label>
       <label className="text-sm font-semibold">Number of tables<input className={field} type="number" min="1" max="100" step="1" value={count} onChange={(event) => setCount(event.target.value)} required /></label>
+      <label className="text-sm font-semibold sm:col-span-2">Address (optional)<input className={field} value={address} onChange={(event) => setAddress(event.target.value)} maxLength={200} /></label>
+      <label className="text-sm font-semibold">Currency code<input className={field} value={currency} onChange={(event) => setCurrency(event.target.value)} minLength={3} maxLength={3} required aria-describedby="currency-help"/><span id="currency-help" className="mt-1 block text-xs font-normal text-muted">Three-letter code, such as INR or USD.</span></label>
+      <label className="text-sm font-semibold">Time zone<input className={field} value={timeZone} onChange={(event) => setTimeZone(event.target.value)} required aria-describedby="timezone-help"/><span id="timezone-help" className="mt-1 block text-xs font-normal text-muted">Use a time zone such as Asia/Kolkata.</span></label>
+      <label className="text-sm font-semibold sm:col-span-2">Opening hours (optional)<input className={field} value={openingHours} onChange={(event) => setOpeningHours(event.target.value)} maxLength={160} placeholder="e.g. Mon–Sat, 11:00–22:00"/><span className="mt-1 block text-xs font-normal text-muted">For display only; orders are not restricted by these hours.</span></label>
       {(error || storageError) && <p role="alert" className="m-0 text-sm text-red-700 sm:col-span-2">{error || storageError}</p>}
       <div className="sm:col-span-2"><button className={button} type="submit">Save and generate table QR codes</button></div>
     </form>
