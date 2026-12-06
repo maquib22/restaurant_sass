@@ -2,8 +2,8 @@ import { useState } from 'react';
 import Icon from '../Icon.jsx';
 import { modalBackdrop, modalPanel, modalHeader, modalTitle, modalClose, modalSubmit } from '../../assets/styles/modalStyles.js';
 
-const labelStyle = 'mb-[14px] grid gap-[7px] text-[12px] text-[#666960]';
-const inputStyle = 'h-[42px] min-w-0 rounded-[5px] border border-[#e4e2dc] bg-white px-[10px] text-[13px] text-[#33352f]';
+const labelStyle = 'mb-3.5 grid gap-1.75 text-[12px] text-[#666960]';
+const inputStyle = 'h-10.5 min-w-0 rounded-[5px] border border-[#e4e2dc] bg-white px-2.5 text-[13px] text-[#33352f]';
 
 const categories = ['Small plates', 'Mains', 'Desserts', 'Drinks'];
 
