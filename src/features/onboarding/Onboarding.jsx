@@ -19,8 +19,8 @@ function TableQr({ setup, number }) {
     return () => { active = false; };
   }, [link]);
   return <article className="rounded-xl border border-border bg-white p-4 text-center">
-    <h3 className="m-0 text-base font-semibold">Table {number}</h3>
-    {image ? <img className="mx-auto my-3 h-40 w-40 max-w-full" src={image} alt={`QR code for table ${number}`} /> : <p className="my-8 text-sm">{error ? 'Could not create QR code.' : 'Creating QR code…'}</p>}
+    <h3 className="m-0 text-base font-semibold">Table {setup.tableLabels[number - 1]}</h3>
+    {image ? <img className="mx-auto my-3 h-40 w-40 max-w-full" src={image} alt={`QR code for table ${setup.tableLabels[number - 1]}`} /> : <p className="my-8 text-sm">{error ? 'Could not create QR code.' : 'Creating QR code…'}</p>}
     <a className="block break-all text-xs text-brand" href={link}>{link}</a>
     {image && <a className="mt-3 inline-block text-sm font-semibold text-brand" href={image} download={`${setup.slug}-table-${number}.png`}>Download QR</a>}
   </article>;
@@ -33,11 +33,12 @@ export default function Onboarding({ initialSetup, onSave, onClose, storageError
   const [currency, setCurrency] = useState(initialSetup?.currency || 'INR');
   const [timeZone, setTimeZone] = useState(initialSetup?.timeZone || 'Asia/Kolkata');
   const [openingHours, setOpeningHours] = useState(initialSetup?.openingHours || '');
+  const [tableLabels, setTableLabels] = useState(initialSetup?.tableLabels || []);
   const [error, setError] = useState('');
   const submit = (event) => {
     event.preventDefault();
-    const setup = createOnboarding(name, count, { address, currency, timeZone, openingHours });
-    if (!setup) { setError('Check the restaurant name, table count, three-letter currency code, and time zone (for example, Asia/Kolkata).'); return; }
+    const setup = createOnboarding(name, count, { address, currency, timeZone, openingHours, tableLabels });
+    if (!setup) { setError('Check the restaurant details, table count, time zone, and ensure table labels are unique.'); return; }
     setError('');
     onSave(setup);
   };
@@ -54,6 +55,7 @@ export default function Onboarding({ initialSetup, onSave, onClose, storageError
       <label className="text-sm font-semibold">Currency code<input className={field} value={currency} onChange={(event) => setCurrency(event.target.value)} minLength={3} maxLength={3} required aria-describedby="currency-help"/><span id="currency-help" className="mt-1 block text-xs font-normal text-muted">Three-letter code, such as INR or USD.</span></label>
       <label className="text-sm font-semibold">Time zone<input className={field} value={timeZone} onChange={(event) => setTimeZone(event.target.value)} required aria-describedby="timezone-help"/><span id="timezone-help" className="mt-1 block text-xs font-normal text-muted">Use a time zone such as Asia/Kolkata.</span></label>
       <label className="text-sm font-semibold sm:col-span-2">Opening hours (optional)<input className={field} value={openingHours} onChange={(event) => setOpeningHours(event.target.value)} maxLength={160} placeholder="e.g. Mon–Sat, 11:00–22:00"/><span className="mt-1 block text-xs font-normal text-muted">For display only; orders are not restricted by these hours.</span></label>
+      {Number.isInteger(Number(count)) && Number(count) >= 1 && Number(count) <= 100 && <fieldset className="rounded-md border border-border p-4 sm:col-span-2"><legend className="px-1 text-sm font-semibold">Table labels</legend><p className="mt-0 text-xs text-muted">Optional; leave blank to use the table number. Labels must be unique. Changing a label does not change its QR link.</p><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: Number(count) }, (_, index) => <label className="text-xs font-semibold" key={index}>Table {index + 1}<input className={field} maxLength={40} placeholder={String(index + 1)} value={tableLabels[index] || ''} onChange={(event) => setTableLabels((current) => { const next = [...current]; next[index] = event.target.value; return next; })}/></label>)}</div></fieldset>}
       {(error || storageError) && <p role="alert" className="m-0 text-sm text-red-700 sm:col-span-2">{error || storageError}</p>}
       <div className="sm:col-span-2"><button className={button} type="submit">Save and generate table QR codes</button></div>
     </form>

@@ -3,10 +3,19 @@ import { strict as assert } from 'node:assert';
 import { createOnboarding, resolveTable, tableUrl } from './onboarding.js';
 
 test('validates a restaurant name and bounded whole table count', () => {
-  assert.deepEqual(createOnboarding(' Café Juniper ', '2'), { name: 'Café Juniper', slug: 'cafe-juniper', tableCount: 2, address: '', openingHours: '', currency: 'INR', timeZone: 'Asia/Kolkata' });
+  assert.deepEqual(createOnboarding(' Café Juniper ', '2'), { name: 'Café Juniper', slug: 'cafe-juniper', tableCount: 2, address: '', openingHours: '', currency: 'INR', timeZone: 'Asia/Kolkata', tableLabels: ['1', '2'] });
   for (const count of ['', '0', '101', '1.5', '-1']) assert.equal(createOnboarding('Cafe', count), null);
   assert.equal(createOnboarding('   ', 2), null);
   assert.equal(createOnboarding('🍽️', 2), null);
+});
+
+test('supports unique table labels without changing table identity', () => {
+  const original = createOnboarding('Cafe', 2);
+  const renamed = createOnboarding('Cafe', 2, { tableLabels: ['Patio', 'Window'] });
+  assert.deepEqual(renamed.tableLabels, ['Patio', 'Window']);
+  assert.equal(tableUrl('https://example.com/', original, 1), tableUrl('https://example.com/', renamed, 1));
+  assert.equal(createOnboarding('Cafe', 2, { tableLabels: ['Patio', ' patio '] }), null);
+  assert.equal(createOnboarding('Cafe', 1, { tableLabels: ['x'.repeat(41)] }), null);
 });
 
 test('validates and normalizes optional restaurant profile fields', () => {

@@ -14,7 +14,12 @@ export function createOnboarding(name, tableCount, profile = {}) {
   const timeZone = typeof profile.timeZone === 'string' ? profile.timeZone.trim() : 'Asia/Kolkata';
   if (!cleanName || cleanName.length > 80 || !slug || !Number.isInteger(count) || count < 1 || count > 100 || address.length > 200 || openingHours.length > 160 || !/^[A-Z]{3}$/.test(currency) || !timeZone) return null;
   try { new Intl.DateTimeFormat('en', { timeZone }); } catch { return null; }
-  return { name: cleanName, slug, tableCount: count, address, openingHours, currency, timeZone };
+  const tableLabels = Array.from({ length: count }, (_, index) => {
+    const label = profile.tableLabels?.[index];
+    return typeof label === 'string' && label.trim() ? label.trim() : String(index + 1);
+  });
+  if (tableLabels.some((label) => label.length > 40) || new Set(tableLabels.map((label) => label.toLocaleLowerCase())).size !== count) return null;
+  return { name: cleanName, slug, tableCount: count, address, openingHours, currency, timeZone, tableLabels };
 }
 
 export function tableUrl(base, setup, table) {

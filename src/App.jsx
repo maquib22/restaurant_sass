@@ -34,7 +34,7 @@ function App() {
   const restaurantConfig = {
     ...demoRestaurantConfig,
     ...(setup ? { name: setup.name, slug: setup.slug, currency: setup.currency, timeZone: setup.timeZone, address: setup.address, openingHours: setup.openingHours } : {}),
-    table: { ...demoRestaurantConfig.table, id: tableContext.kind === 'table' ? tableContext.table : setup ? '1' : demoRestaurantConfig.table.id },
+    table: { ...demoRestaurantConfig.table, id: setup ? setup.tableLabels[tableContext.kind === 'table' ? Number(tableContext.table) - 1 : 0] : demoRestaurantConfig.table.id },
   };
 
   const saveSetup = (next) => {
