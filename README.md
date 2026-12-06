@@ -46,6 +46,39 @@ colors are literal values and do not respond to theme overrides. Run `node --tes
 - Staff view: Ready → Served
 - Admin view to add dishes and change availability
 - Responsive layout for desktop and mobile
+- Local restaurant setup with table count and downloadable, table-specific QR codes
+
+## Restaurant onboarding and table QR demo
+
+Open **Menu setup → Restaurant setup & table QR codes**, enter a restaurant name
+and 1–100 tables, and save to generate a QR image and link for each table.
+Setup is stored in the current browser's local storage. A QR link resolves only
+in a browser with that same setup; URLs using localhost are only accessible on
+the machine running the app. This is a prototype: table links are predictable,
+not authenticated, and must not be used for real orders. Menu, stock, orders,
+and payments remain in-memory demo data. Saving setup does not provision a
+restaurant, create accounts, or synchronize devices.
+
+Potential SaaS features to plan next:
+
+- **Restaurant and outlet setup:** owner accounts, multiple outlets, address,
+  opening hours, time zone, currency, taxes, branding, and service settings.
+- **Tables and QR management:** custom labels, areas, table capacity, bulk
+  print/download, replacement and revocation, and server-validated QR tokens.
+- **Menus:** categories, photos, descriptions, allergens, dietary tags,
+  variants, modifiers, scheduling, availability, and inventory.
+- **Ordering and service:** secure table sessions, guest carts, order status,
+  kitchen queues, staff notifications, and shared bills.
+- **Payments:** configured payment methods, server-verified checkout, refunds,
+  tax receipts, and reconciliation.
+- **Team and access:** staff invitations, role-based permissions, tenant
+  isolation, audit history, and account recovery.
+- **Operations and growth:** reports, subscriptions and billing, multi-language
+  menus, customer feedback, promotions, reservations, and integrations.
+
+Production QR ordering depends on a backend that authenticates owners,
+isolates tenant data, validates table tokens and sessions, and checks prices,
+inventory, orders, and payments on the server.
 
 ## Component structure
 
