@@ -27,6 +27,7 @@ export default function CustomerView({ menu, cart, orders, cartCount, cartTotal,
           <div className="flex items-center gap-2 text-[9px] font-bold tracking-[1.3px] text-[#7a8073] min-[761px]:text-[10px]"><span className="inline-block h-1.75 w-1.75 rounded-full bg-[#66a276] shadow-[0_0_0_3px_#66a27620]"/> TABLE {restaurant.table.id} <span className="text-[#c5c2b9]">·</span> {restaurant.serviceLabel.toUpperCase()}</div>
           <h1 className="mt-3 mb-2.25 font-display text-[38px] leading-[1.12] font-normal tracking-[-.8px] max-[390px]:text-[33px] min-[761px]:mt-3.5 min-[761px]:text-[48px]">Good food, <em className="font-normal text-[#486c52]">good company.</em></h1>
           <p className="m-0 max-w-162.5 text-[13px] leading-[1.7] text-[#85867f] min-[761px]:text-[14px]">Welcome to {restaurant.name}. Browse the menu and add dishes to your table’s order.</p>
+          {(restaurant.address || restaurant.openingHours) && <p className="mt-2 mb-0 text-xs leading-relaxed text-[#85867f]">{[restaurant.address, restaurant.openingHours].filter(Boolean).join(' · ')}</p>}
         </div>
         <div className="flex h-13 w-13 shrink-0 flex-col items-center justify-center rounded-full border border-[#e4e1d9] min-[761px]:h-15.75 min-[761px]:w-15.75"><span className="text-[6px] tracking-[.8px] text-[#8a8a82] min-[761px]:text-[7px]">YOUR TABLE</span><strong className="mt-0.5 font-display text-[18px] font-normal min-[761px]:text-[21px]">{restaurant.table.id}</strong></div>
       </div>

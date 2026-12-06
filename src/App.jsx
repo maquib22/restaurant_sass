@@ -33,7 +33,7 @@ function App() {
   const tableContext = resolveTable(window.location.search, setup);
   const restaurantConfig = {
     ...demoRestaurantConfig,
-    ...(setup ? { name: setup.name, slug: setup.slug } : {}),
+    ...(setup ? { name: setup.name, slug: setup.slug, currency: setup.currency, timeZone: setup.timeZone, address: setup.address, openingHours: setup.openingHours } : {}),
     table: { ...demoRestaurantConfig.table, id: tableContext.kind === 'table' ? tableContext.table : setup ? '1' : demoRestaurantConfig.table.id },
   };
 

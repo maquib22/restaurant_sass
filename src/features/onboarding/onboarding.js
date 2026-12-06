@@ -4,12 +4,17 @@ export function slugify(name) {
   return name.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50).replace(/-$/, '');
 }
 
-export function createOnboarding(name, tableCount) {
+export function createOnboarding(name, tableCount, profile = {}) {
   const cleanName = typeof name === 'string' ? name.trim() : '';
   const slug = slugify(cleanName);
   const count = Number(tableCount);
-  if (!cleanName || cleanName.length > 80 || !slug || !Number.isInteger(count) || count < 1 || count > 100) return null;
-  return { name: cleanName, slug, tableCount: count };
+  const address = typeof profile.address === 'string' ? profile.address.trim() : '';
+  const openingHours = typeof profile.openingHours === 'string' ? profile.openingHours.trim() : '';
+  const currency = typeof profile.currency === 'string' ? profile.currency.trim().toUpperCase() : 'INR';
+  const timeZone = typeof profile.timeZone === 'string' ? profile.timeZone.trim() : 'Asia/Kolkata';
+  if (!cleanName || cleanName.length > 80 || !slug || !Number.isInteger(count) || count < 1 || count > 100 || address.length > 200 || openingHours.length > 160 || !/^[A-Z]{3}$/.test(currency) || !timeZone) return null;
+  try { new Intl.DateTimeFormat('en', { timeZone }); } catch { return null; }
+  return { name: cleanName, slug, tableCount: count, address, openingHours, currency, timeZone };
 }
 
 export function tableUrl(base, setup, table) {
@@ -32,7 +37,7 @@ export function resolveTable(search, setup) {
 export function readSetup() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    const setup = createOnboarding(saved?.name, saved?.tableCount);
+    const setup = createOnboarding(saved?.name, saved?.tableCount, saved || {});
     return setup && setup.slug === saved.slug ? setup : null;
   } catch {
     return null;
