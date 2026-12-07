@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useReduxState } from './store/useReduxState.js';
 import demoRestaurantConfig from './config/restaurant.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { restaurantActions } from './store/restaurantSlice.js';
@@ -17,14 +17,14 @@ import Onboarding from './features/onboarding/Onboarding.jsx';
 import { readSetup, resolveTable, STORAGE_KEY } from './features/onboarding/onboarding.js';
 
 function App() {
-  const [role, setRole] = useState('customer');
-  const [setup, setSetup] = useState(readSetup);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [storageError, setStorageError] = useState('');
+  const [role, setRole] = useReduxState('app.role', 'customer');
+  const [setup, setSetup] = useReduxState('app.setup', readSetup);
+  const [setupOpen, setSetupOpen] = useReduxState('app.setupOpen', false);
+  const [storageError, setStorageError] = useReduxState('app.storageError', '');
   const dispatch = useDispatch();
   const { menu, cart, orders, sessionClosed } = useSelector((state) => state.restaurant);
-  const [notice, setNotice] = useState('');
-  const [activeModal, setActiveModal] = useState(null);
+  const [notice, setNotice] = useReduxState('app.notice', '');
+  const [activeModal, setActiveModal] = useReduxState('app.activeModal', null);
   const tableContext = resolveTable(window.location.search, setup);
   const restaurantConfig = {
     ...demoRestaurantConfig,

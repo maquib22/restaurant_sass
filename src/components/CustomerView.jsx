@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useReduxState } from '../store/useReduxState.js';
 import Icon from './Icon.jsx';
 import OrderCard from './OrderCard.jsx';
 import CustomerFooter from './CustomerFooter.jsx';
@@ -16,8 +17,8 @@ const dishBackgrounds = [
 ];
 
 export default function CustomerView({ menu, cart, orders, cartCount, cartTotal, billTotal, updateCart, placeOrder, unavailableCartItems, removeUnavailableFromCart, sessionClosed, onCheckout, allOrdersServed, restaurant }) {
-  const [category, setCategory] = useState('All');
-  const [search, setSearch] = useState('');
+  const [category, setCategory] = useReduxState('customer.category', 'All');
+  const [search, setSearch] = useReduxState('customer.search', '');
   const filteredMenu = useMemo(() => menu.filter((item) => (category === 'All' || item.category === category) && item.name.toLowerCase().includes(search.toLowerCase())), [menu, category, search]);
 
   return (
