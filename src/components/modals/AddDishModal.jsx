@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useReduxState } from '../../store/useReduxState.js';
 import Icon from '../Icon.jsx';
 import { modalBackdrop, modalPanel, modalHeader, modalTitle, modalClose, modalSubmit } from '../../assets/styles/modalStyles.js';
 
@@ -8,7 +8,7 @@ const inputStyle = 'h-10.5 min-w-0 rounded-[5px] border border-[#e4e2dc] bg-whit
 const categories = ['Small plates', 'Mains', 'Desserts', 'Drinks'];
 
 export default function AddDishModal({ onClose, onSave, restaurant }) {
-  const [draft, setDraft] = useState({ name: '', price: '', category: 'Mains', description: '', stockRemaining: '10' });
+  const [draft, setDraft] = useReduxState('dish.draft', { name: '', price: '', category: 'Mains', description: '', stockRemaining: '10' });
 
   const handleSubmit = (event) => {
     event.preventDefault();

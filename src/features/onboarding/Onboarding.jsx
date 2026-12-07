@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useReduxState } from '../../store/useReduxState.js';
 import QRCode from 'qrcode';
 import { createOnboarding, tableUrl } from './onboarding.js';
 
@@ -7,8 +8,8 @@ const button = 'rounded-md border-0 bg-brand px-4 py-3 text-sm font-semibold tex
 
 function TableQr({ setup, number, onReady }) {
   const link = tableUrl(window.location.href, setup, number);
-  const [image, setImage] = useState('');
-  const [error, setError] = useState(false);
+  const [image, setImage] = useReduxState(`qr.${number}.image`, '');
+  const [error, setError] = useReduxState(`qr.${number}.error`, false);
   useEffect(() => {
     let active = true;
     setImage('');
@@ -27,15 +28,15 @@ function TableQr({ setup, number, onReady }) {
 }
 
 export default function Onboarding({ initialSetup, onSave, onClose, storageError }) {
-  const [name, setName] = useState(initialSetup?.name || '');
-  const [count, setCount] = useState(String(initialSetup?.tableCount || ''));
-  const [address, setAddress] = useState(initialSetup?.address || '');
-  const [currency, setCurrency] = useState(initialSetup?.currency || 'INR');
-  const [timeZone, setTimeZone] = useState(initialSetup?.timeZone || 'Asia/Kolkata');
-  const [openingHours, setOpeningHours] = useState(initialSetup?.openingHours || '');
-  const [tableLabels, setTableLabels] = useState(initialSetup?.tableLabels || []);
-  const [readyLinks, setReadyLinks] = useState({});
-  const [error, setError] = useState('');
+  const [name, setName] = useReduxState('onboarding.name', initialSetup?.name || '');
+  const [count, setCount] = useReduxState('onboarding.count', String(initialSetup?.tableCount || ''));
+  const [address, setAddress] = useReduxState('onboarding.address', initialSetup?.address || '');
+  const [currency, setCurrency] = useReduxState('onboarding.currency', initialSetup?.currency || 'INR');
+  const [timeZone, setTimeZone] = useReduxState('onboarding.timeZone', initialSetup?.timeZone || 'Asia/Kolkata');
+  const [openingHours, setOpeningHours] = useReduxState('onboarding.openingHours', initialSetup?.openingHours || '');
+  const [tableLabels, setTableLabels] = useReduxState('onboarding.tableLabels', initialSetup?.tableLabels || []);
+  const [readyLinks, setReadyLinks] = useReduxState('onboarding.readyLinks', {});
+  const [error, setError] = useReduxState('onboarding.error', '');
   const submit = (event) => {
     event.preventDefault();
     const setup = createOnboarding(name, count, { address, currency, timeZone, openingHours, tableLabels });
