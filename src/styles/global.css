@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Syne+Mono&family=Jim+Nightshade&display=swap');
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme inline {
+    --color-brand: var(--green);
+    --color-brand-dark: var(--green-dark);
+    --color-surface: var(--cream);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-border: var(--line);
+    --color-accent: var(--orange);
+    --font-body: var(--font-restaurant-body);
+    --font-display: var(--font-restaurant-display);
+}
+
+:root {
+    font-family: var(--font-restaurant-body);
+    color: var(--ink);
+    background: var(--cream);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-optical-sizing: auto;
+    font-size: 16px;
+    font-weight: 400;
+    --green: #365d49;
+    --green-dark: #284b39;
+    --cream: #f7f6f2;
+    --ink: #292b27;
+    --muted: #858780;
+    --line: #e7e5df;
+    --orange: #d27b52;
+    --font-restaurant-body: 'Poppins', sans-serif;
+    --font-restaurant-display: 'Jim Nightshade', cursive;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-width: 320px
+}
+
+button,
+input,
+select {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #b3cdbb;
+    outline-offset: 2px
+}
